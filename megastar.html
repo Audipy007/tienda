@@ -89,7 +89,13 @@ z-index:9999;
 <section aria-labelledby="featured-title" style="margin:18px 0;padding:15px;border:1px solid #cbd5e1;border-radius:12px">
 <h2 id="featured-title" style="margin:0 0 6px">⭐ Productos favoritos</h2>
 <p style="margin:0 0 12px">Nuestra selección destacada. Elegí y agregá al carrito.</p>
-<div id="featured-products" class="grid"></div>
+<div id="featured-products" class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px"><article class="product"><h3>JBL Boombox 4</h3><a style="display:block;color:#166534;font-weight:700" href="https://wa.me/595975300600?text=Hola%20Audi%2C%20quiero%20consultar%20por%20JBL%20Boombox%204" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></article>
+<article class="product"><h3>JBL Charge 6</h3><a style="display:block;color:#166534;font-weight:700" href="https://wa.me/595975300600?text=Hola%20Audi%2C%20quiero%20consultar%20por%20JBL%20Charge%206" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></article>
+<article class="product"><h3>JBL PartyBox 720</h3><a style="display:block;color:#166534;font-weight:700" href="https://wa.me/595975300600?text=Hola%20Audi%2C%20quiero%20consultar%20por%20JBL%20PartyBox%20720" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></article>
+<article class="product"><h3>Samsung S26 Ultra</h3><a style="display:block;color:#166534;font-weight:700" href="https://wa.me/595975300600?text=Hola%20Audi%2C%20quiero%20consultar%20por%20Samsung%20S26%20Ultra" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></article>
+<article class="product"><h3>iPhone 18 Pro Max</h3><a style="display:block;color:#166534;font-weight:700" href="https://wa.me/595975300600?text=Hola%20Audi%2C%20quiero%20consultar%20por%20iPhone%2018%20Pro%20Max" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></article>
+<article class="product"><h3>Aspiradora robot Nappo 2 en 1</h3><a style="display:block;color:#166534;font-weight:700" href="https://wa.me/595975300600?text=Hola%20Audi%2C%20quiero%20consultar%20por%20Aspiradora%20robot%20Nappo%202%20en%201" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></article>
+<article class="product"><h3>Tablet Blackview Link 8</h3><a style="display:block;color:#166534;font-weight:700" href="https://wa.me/595975300600?text=Hola%20Audi%2C%20quiero%20consultar%20por%20Tablet%20Blackview%20Link%208" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></article></div>
 </section>
 <nav id="quick" class="quick" aria-label="Categorías principales"><button type="button" data-category="">Todo</button><button type="button" data-category="Celulares">Celular</button><button type="button" data-category="Tablets">Tablet</button><button type="button" data-category="Electrodomésticos, TV y relojes">Electrodomésticos y TV</button><button type="button" data-category="Informática">Informática</button><button type="button" data-category="Accesorios">Accesorios</button><button type="button" data-category="Igloo">Igloo</button><button type="button" data-category="Oficina y punto de venta">Oficina y punto de venta</button></nav>
 <div id="shop" class="shop">
@@ -116,7 +122,7 @@ z-index:9999;
 <script defer src="catalogo-audi/productos-mayorista.js"></script>
 <script defer src="catalogo-audi/productos-lote2.js"></script>
 <script defer src="catalogo-audi/productos-lote3.js?v=2"></script>
-<script defer src="catalogo-audi/catalog.js?v=5"></script>
+<script defer src="catalogo-audi/catalog.js?v=6"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   const target=document.getElementById('featured-products');
@@ -130,11 +136,11 @@ document.addEventListener('DOMContentLoaded',function(){
     p=>/aspiradora robot 2 en 1/i.test(p.title),
     p=>/tablet blackview link 8/i.test(p.title)
   ];
-  for(const match of picks){
+  const existing=Array.from(target.children);
+  picks.forEach((match,i)=>{
     const p=indexed.find(match);
-    if(p)target.append(card(p));
-  }
-  if(!target.children.length)target.closest('section').hidden=true;
+    if(p&&existing[i])existing[i].replaceWith(card(p));
+  });
 });
 </script>
 </body></html>
