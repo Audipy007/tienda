@@ -47,7 +47,7 @@ dialog h2{margin:.25rem 0}
 .header-inner{padding:1.1rem 0;gap:1.25rem}
 .identity{display:flex;align-items:center;gap:.8rem;white-space:nowrap}
 .identity strong{font-size:1.22rem;line-height:1.25}
-.identity .brand-logo{display:block;flex:none;width:64px;height:46px;object-fit:cover;border-radius:.55rem;background:#fff}
+.identity .brand-logo{display:block;flex:none;width:78px;height:56px;object-fit:cover;border-radius:.55rem;background:#fff}
 .search{width:min(100%,590px);position:relative;margin-inline:auto}
 .search input{border:0;padding:.8rem 1rem;margin:0;background:#fff;color:#152b40}
 .site-header #open{background:#a5f0dd;color:#102238}
@@ -73,4 +73,4 @@ dialog h2{margin:.25rem 0}
 .product button,.send{background:#176758;color:white}
 footer{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
 @media(max-width:760px){.shop{grid-template-columns:1fr;gap:.75rem}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.sidebar h2,.sidebar .clear{grid-column:1/-1}.sidebar h2,.sidebar label{margin:0}.header-inner{flex-wrap:wrap;justify-content:space-between}.search{order:3;width:100%;max-width:none}.wrap{width:min(100% - 1.25rem,1320px)}}
-@media(max-width:560px){.identity .brand-logo{width:52px;height:38px}.identity{gap:.55rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product h3{font-size:.9rem}.toolbar select{max-width:52%}.hero{padding:1.15rem}}
+@media(max-width:560px){.identity .brand-logo{width:62px;height:45px}.identity{gap:.55rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product h3{font-size:.9rem}.toolbar select{max-width:52%}.hero{padding:1.15rem}}
