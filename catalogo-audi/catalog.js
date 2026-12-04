@@ -1,0 +1,146 @@
+const get = id => document.getElementById(id);
+const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+const indexed = products.map(product => ({
+  ...product,
+  searchable: normalize([product.title, product.code, product.brand, product.category].join(' '))
+}));
+const byId = new Map(indexed.map(product => [product.id, product]));
+const brandOrder = [...new Set(indexed.map(product => product.brand))].sort((a, b) =>
+  a === 'Megastar' ? -1 : b === 'Megastar' ? 1 : a.localeCompare(b, 'es')
+);
+const order = new Map();
+
+function node(tag, value, className) {
+  const element = document.createElement(tag);
+  if (value) element.textContent = value;
+  if (className) element.className = className;
+  if (tag === 'button') element.type = 'button';
+  return element;
+}
+
+for (const brand of brandOrder) get('brand').add(new Option(brand, brand));
+
+function updateCategories() {
+  const select = get('category');
+  const current = select.value;
+  const brand = get('brand').value;
+  const categories = [...new Set(indexed.filter(p => !brand || p.brand === brand).map(p => p.category))];
+  select.replaceChildren(new Option('Todas las categorías', ''));
+  for (const value of categories.sort((a, b) => a.localeCompare(b, 'es'))) select.add(new Option(value, value));
+  if (categories.includes(current)) select.value = current;
+}
+
+function card(product) {
+  const article = node('article', '', 'product');
+  if (product.photo) {
+    const image = node('img');
+    image.src = product.photo;
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    article.append(image);
+  }
+  const button = node('button', 'Agregar al carrito');
+  button.setAttribute('aria-label', 'Agregar al carrito: ' + product.title + ' ' + product.code);
+  let timer;
+  button.onclick = () => {
+    change(product.id, 1);
+    button.textContent = 'Agregado ✓';
+    button.dataset.added = '';
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      button.textContent = 'Agregar al carrito';
+      delete button.dataset.added;
+    }, 900);
+  };
+  article.append(node('h3', product.title), node('p', product.code, 'meta'), button);
+  return article;
+}
+
+function render() {
+  const query = normalize(get('search').value.trim()).split(/\s+/).filter(Boolean);
+  const brand = get('brand').value;
+  const category = get('category').value;
+  const filtered = indexed.filter(p => (!brand || p.brand === brand)
+    && (!category || p.category === category)
+    && query.every(word => p.searchable.includes(word)));
+  const sections = document.createDocumentFragment();
+  for (const name of brandOrder) {
+    const matches = filtered.filter(p => p.brand === name);
+    if (!matches.length) continue;
+    const section = node('section', '', 'brand-section');
+    const grid = node('div', '', 'grid');
+    for (const product of matches) grid.append(card(product));
+    section.append(node('h2', name), grid);
+    sections.append(section);
+  }
+  get('catalog').replaceChildren(sections);
+  get('results').textContent = !filtered.length ? 'No encontramos productos con esos filtros.'
+    : filtered.length === 1 ? '1 producto' : filtered.length.toLocaleString('es-PY') + ' productos';
+}
+
+function message() {
+  return ['Hola AUDI, quisiera cotizar estos productos:', '',
+    ...Array.from(order, ([id, quantity]) => {
+      const {brand, code, title} = byId.get(id);
+      return quantity + ' × ' + brand + ' · ' + code + ' · ' + title;
+    }), '', '¿Me confirmás precios y disponibilidad? Gracias.'].join('\n');
+}
+
+function change(id, amount, focusAction) {
+  const quantity = Math.max(0, Math.min(999, (order.get(id) || 0) + amount));
+  if (quantity) order.set(id, quantity);
+  else order.delete(id);
+  updateCart(id, focusAction);
+}
+
+function updateCart(focusId, focusAction) {
+  const units = Array.from(order.values()).reduce((total, quantity) => total + quantity, 0);
+  get('count').textContent = units;
+  get('items').replaceChildren();
+  get('feedback').textContent = '';
+  let nextFocus;
+  for (const [id, quantity] of order) {
+    const {title, code, brand} = byId.get(id);
+    const row = node('div', '', 'row item');
+    const name = node('div');
+    name.append(node('strong', title), node('div', brand + ' · ' + code, 'meta'));
+    const controls = node('div', '', 'qty');
+    const minus = node('button', '−');
+    const plus = node('button', '+');
+    minus.setAttribute('aria-label', 'Quitar una unidad de ' + title);
+    plus.setAttribute('aria-label', 'Añadir una unidad de ' + title);
+    minus.onclick = () => change(id, -1, 'minus');
+    plus.onclick = () => change(id, 1, 'plus');
+    if (id === focusId) nextFocus = focusAction === 'minus' ? minus : plus;
+    controls.append(minus, node('span', String(quantity)), plus);
+    row.append(name, controls);
+    get('items').append(row);
+  }
+  if (!units) get('items').append(node('p', 'Tu carrito está vacío.'));
+  get('total').textContent = units ? units + (units === 1 ? ' unidad' : ' unidades') : '';
+  const url = 'https://wa.me/595975300600?text=' + encodeURIComponent(message());
+  const send = get('send');
+  send.hidden = !units || url.length > 7500;
+  send.href = url;
+  get('copy').hidden = !units;
+  if (units && send.hidden) get('feedback').textContent = 'El pedido es largo. Copialo para pegarlo en WhatsApp.';
+  if (focusAction) (nextFocus || get('items').querySelector('button') || get('close')).focus();
+}
+
+get('search').oninput = render;
+get('category').onchange = render;
+get('brand').onchange = () => { updateCategories(); render(); };
+get('open').onclick = () => get('cart').showModal();
+get('close').onclick = () => get('cart').close();
+get('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(message());
+    get('feedback').textContent = 'Pedido copiado.';
+  } catch {
+    get('feedback').textContent = 'El navegador no permitió copiar el pedido.';
+  }
+};
+updateCategories();
+render();
+updateCart();

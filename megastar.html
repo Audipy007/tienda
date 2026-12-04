@@ -3,11 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogos AUDI</title>
-<link rel="canonical" href="https://megastar-audi.tintedfairy5.chatgpt.site/">
-<meta http-equiv="refresh" content="0; url=https://megastar-audi.tintedfairy5.chatgpt.site/?public=1">
+<meta name="description" content="Encontrá productos por marca o modelo y solicitá una cotización a AUDI BUSINESS por WhatsApp.">
+<title>Catálogos | AUDI BUSINESS</title>
+<link rel="stylesheet" href="catalogo-audi/styles.css">
+<script defer src="catalogo-audi/products.js"></script>
+<script defer src="catalogo-audi/catalog.js"></script>
 </head>
 <body>
-<main><h1>Catálogos AUDI</h1><p><a href="https://megastar-audi.tintedfairy5.chatgpt.site/?public=1">Abrir el catálogo actualizado</a></p></main>
+<header class="site-header"><div class="wrap header-inner">
+  <div class="identity"><strong>AUDI BUSINESS</strong><span>Tu vendedor de confianza</span></div>
+  <button type="button" id="open">Carrito <span id="count">0</span></button>
+</div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <h1 id="title">Catálogos AUDI</h1>
+    <p>Elegí tus productos y pedí una cotización por WhatsApp.</p>
+  </section>
+  <section aria-label="Productos">
+    <div class="filters">
+      <label>Buscar producto<input id="search" type="search" placeholder="Ej. ventilador, Nappo o BD110"></label>
+      <label>Marca<select id="brand"><option value="">Todas las marcas</option></select></label>
+      <label>Categoría<select id="category"><option value="">Todas las categorías</option></select></label>
+    </div>
+    <p id="results" role="status"></p>
+    <div id="catalog"></div>
+  </section>
+</main>
+<footer class="wrap">AUDI BUSINESS · Precios y disponibilidad sujetos a confirmación.</footer>
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="row"><h2 id="cart-title">Tu pedido</h2><button type="button" id="close">Cerrar</button></div>
+  <div id="items"></div>
+  <p id="total"></p>
+  <a class="send" id="send" target="_blank" rel="noopener" hidden>Enviar pedido por WhatsApp</a>
+  <button type="button" id="copy" hidden>Copiar pedido</button>
+  <p id="feedback" role="status"></p>
+</dialog>
 </body>
 </html>
