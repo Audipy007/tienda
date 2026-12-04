@@ -1,6 +1,17 @@
 const get = id => document.getElementById(id);
 const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-const indexed = products.map(product => ({
+const retiredProductIds = new Set([
+  "mayorista|AUD-0354C5EF",
+  "mayorista|AUD-C1CE668D",
+  "mayorista|AUD-13478CCF",
+  "mayorista|AUD-F9AD5B1A",
+  "mayorista|AUD-8C1BB785",
+  "mayorista|AUD-398534FD",
+  "mayorista|AUD-F61E2997",
+  "Mondial|7898578154330",
+  "Megastar|CG522"
+]);
+const indexed = products.filter(product => !retiredProductIds.has(product.id)).map(product => ({
   ...product,
   categories: [product.category, ...(product.otherCategories || [])],
   searchable: normalize([product.title, product.code, product.brand, product.category,
