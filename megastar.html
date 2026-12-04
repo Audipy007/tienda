@@ -3,7 +3,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Audi Electrónica | Catálogo</title>
-<link rel="stylesheet" href="catalogo-audi/styles.css?v=6"></head>
+<link rel="stylesheet" href="catalogo-audi/styles.css?v=6"><script>
+(function(){
+  const id='G-NNR0D0EVJ9';
+  let active=false;
+  function start(){
+    if(active)return;
+    active=true;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    gtag('js',new Date());
+    gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false});
+    gtag('event','page_view',{page_location:location.origin+location.pathname,page_title:document.title});
+    const script=document.createElement('script');script.async=true;
+    script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+    document.head.append(script);
+  }
+  function event(name,params){if(active)window.gtag('event',name,params);}
+  document.addEventListener('DOMContentLoaded',function(){
+    let choice;try{choice=localStorage.getItem('audi_analytics_choice');}catch(e){}
+    const panel=document.createElement('aside');
+    panel.style.cssText='position:fixed;bottom:85px;left:12px;right:12px;max-width:430px;padding:14px;background:#fff;color:#172233;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 4px 20px #0003;z-index:10000;font-size:14px';
+    panel.setAttribute('aria-label','Preferencias de estadísticas');
+    panel.innerHTML='<p style="margin:0 0 10px">Usamos estadísticas opcionales de Google Analytics para mejorar el catálogo. No son necesarias para comprar.</p><button type="button" data-choice="yes">Aceptar estadísticas</button> <button type="button" data-choice="no">Rechazar</button>';
+    function choose(value){try{localStorage.setItem('audi_analytics_choice',value);}catch(e){}panel.remove();if(value==='yes'){window['ga-disable-'+id]=false;start();}else{active=false;window['ga-disable-'+id]=true;}}
+    panel.addEventListener('click',function(e){const b=e.target.closest('[data-choice]');if(b)choose(b.dataset.choice);});
+    if(choice==='yes')start();else if(choice!=='no')document.body.append(panel);
+    const prefs=document.createElement('button');prefs.type='button';prefs.textContent='Preferencias de estadísticas';prefs.style.cssText='font-size:12px;margin:8px 0 80px';prefs.onclick=()=>document.body.append(panel);document.querySelector('footer').append(prefs);
+    let timer,last='';
+    document.getElementById('search').addEventListener('input',function(){
+      clearTimeout(timer);timer=setTimeout(function(){
+        const q=document.getElementById('search').value.trim();
+        if(!q||q===last||q.length>80||/@|https?:|\\d{7,}/i.test(q))return;
+        const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+        const words=norm(q).split(/\\s+/);
+        const articles=[...document.querySelectorAll('#catalog article.product')];
+        if(!articles.some(a=>words.every(w=>norm(a.textContent).includes(w))))return;
+        last=q;event('search',{search_term:q});
+      },1000);
+    });
+    document.addEventListener('click',function(e){
+      const a=e.target.closest('a');
+      if(a&&a.href.startsWith('https://wa.me/'))event('whatsapp_click',{contact_source:a.id==='send'?'cart':a.closest('header')?'header':a.closest('main')?'shipping_payment':'floating'});
+      const b=e.target.closest('#catalog article.product button');
+      if(b){const p=b.closest('article');event('add_to_cart',{items:[{item_id:p.querySelector('.meta')?.textContent,item_name:p.querySelector('h3')?.textContent,item_brand:p.querySelector('.product-brand')?.textContent,quantity:1}]});}
+    },true);
+    document.getElementById('brand').addEventListener('change',e=>event('catalog_filter',{filter_type:'brand',filter_value:e.target.value||'all'}));
+    document.getElementById('category').addEventListener('change',e=>event('catalog_filter',{filter_type:'category',filter_value:e.target.value||'all'}));
+    document.getElementById('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)event('catalog_filter',{filter_type:'category',filter_value:b.dataset.category||'all'});});
+  });
+})();
+</script>
+</head>
+<body>
 <a href="https://wa.me/595975300600?text=Hola%20Audi,%20quiero%20consultar%20por%20un%20producto"
 target="_blank"
 rel="noopener noreferrer"
@@ -23,7 +75,6 @@ z-index:9999;
 ">
 💬 Chatear con Audi
 </a>
-<body>
 <header class="site-header"><div class="wrap header-inner">
 <div class="identity"><img class="brand-logo" src="catalogo-audi/logo-audi.webp" width="78" height="56" alt=""><div><strong>Audi Electrónica</strong><span>Tu vendedor de confianza</span><a href="https://wa.me/595975300600" target="_blank" rel="noopener noreferrer" style="display:block;color:#86efac;font-size:0.9rem;font-weight:600;text-decoration:none;margin-top:4px" aria-label="Envía un mensaje a Audi por WhatsApp">WhatsApp: +595 975 300 600</a></div></div>
 <label class="search"><input type="search" id="search" aria-label="Buscar producto" placeholder="Buscar por producto, marca o código"></label>
