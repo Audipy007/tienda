@@ -11,6 +11,8 @@ const brandOrder = [...new Set(indexed.map(product => product.brand))].sort((a, 
   a === 'Megastar' ? -1 : b === 'Megastar' ? 1 : a.localeCompare(b, 'es')
 );
 const order = new Map();
+const pageSize = 24;
+let currentPage = 1;
 
 function node(tag, value, className) {
   const element = document.createElement(tag);
@@ -63,7 +65,7 @@ function card(product) {
       delete button.dataset.added;
     }, 900);
   };
-  article.append(node('h3', product.title), node('p', product.code, 'meta'), button);
+  article.append(node('span', product.brand, 'product-brand'), node('h3', product.title), node('p', product.code, 'meta'), button);
   return article;
 }
 
@@ -74,19 +76,27 @@ function render() {
   const filtered = indexed.filter(p => (!brand || p.brand === brand)
     && (!category || p.categories.includes(category))
     && query.every(word => p.searchable.includes(word)));
-  const sections = document.createDocumentFragment();
-  for (const name of brandOrder) {
-    const matches = filtered.filter(p => p.brand === name);
-    if (!matches.length) continue;
-    const section = node('section', '', 'brand-section');
-    const grid = node('div', '', 'grid');
-    for (const product of matches) grid.append(card(product));
-    section.append(node('h2', name), grid);
-    sections.append(section);
+  const sort = get('sort').value;
+  if (sort) filtered.sort((a,b) => sort === 'az'
+    ? a.title.localeCompare(b.title, 'es')
+    : b.title.localeCompare(a.title, 'es'));
+  const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  currentPage = Math.min(currentPage, pages);
+  const start = (currentPage - 1) * pageSize;
+  const visible = filtered.slice(start, start + pageSize);
+  const grid = node('div', '', 'grid');
+  grid.append(...visible.map(card));
+  get('catalog').replaceChildren(grid);
+  get('results').textContent = filtered.length
+    ? 'Mostrando ' + (start + 1) + '–' + (start + visible.length) + ' de ' + filtered.length.toLocaleString('es-PY') + ' productos'
+    : 'No encontramos productos con esos filtros.';
+  get('pagination').hidden = pages === 1;
+  get('prev').disabled = currentPage === 1;
+  get('next').disabled = currentPage === pages;
+  get('page').textContent = currentPage + ' de ' + pages;
+  for (const button of get('quick').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.category === category));
   }
-  get('catalog').replaceChildren(sections);
-  get('results').textContent = !filtered.length ? 'No encontramos productos con esos filtros.'
-    : filtered.length === 1 ? '1 producto' : filtered.length.toLocaleString('es-PY') + ' productos';
 }
 
 function message() {
@@ -138,9 +148,34 @@ function updateCart(focusId, focusAction) {
   if (focusAction) (nextFocus || get('items').querySelector('button') || get('close')).focus();
 }
 
-get('search').oninput = render;
-get('category').onchange = render;
-get('brand').onchange = () => { updateCategories(); render(); };
+function startResults() { currentPage = 1; render(); }
+get('search').oninput = startResults;
+get('category').onchange = startResults;
+get('sort').onchange = startResults;
+get('brand').onchange = () => { updateCategories(); startResults(); };
+get('clear').onclick = () => {
+  get('search').value = '';
+  get('brand').value = '';
+  get('category').value = '';
+  get('sort').value = '';
+  updateCategories();
+  startResults();
+};
+for (const button of get('quick').querySelectorAll('button')) {
+  button.onclick = () => {
+    get('brand').value = '';
+    updateCategories();
+    get('category').value = button.dataset.category;
+    startResults();
+  };
+}
+for (const [id, step] of [['prev', -1], ['next', 1]]) {
+  get(id).onclick = () => {
+    currentPage += step;
+    render();
+    get('shop').scrollIntoView({block: 'start'});
+  };
+}
 get('open').onclick = () => get('cart').showModal();
 get('close').onclick = () => get('cart').close();
 get('copy').onclick = async () => {
