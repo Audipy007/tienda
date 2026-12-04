@@ -36,3 +36,7 @@ dialog h2{margin:.25rem 0}
 .send{background:#146141}
 [hidden]{display:none!important}
 @media(max-width:610px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1 / -1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product img{height:120px}.product button{font-size:.875rem;padding-inline:.3rem}}
+
+.product-photo-tile{position:relative;width:min(100%,155px);aspect-ratio:1;align-self:center;overflow:hidden;border-radius:.35rem}
+.product .product-photo-tile img{position:absolute;width:800%;height:800%;max-width:none;border-radius:0}
+@media(max-width:610px){.product-photo-tile{width:min(100%,120px)}}
