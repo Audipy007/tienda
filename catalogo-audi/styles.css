@@ -71,8 +71,6 @@ dialog h2{margin:.25rem 0}
 .product-brand{color:#126957;font-weight:750;font-size:.78rem}
 .product .meta{margin:0 0 .25rem}
 .product button,.send{background:#176758;color:white}
-.pagination{display:flex;justify-content:center;align-items:center;gap:.8rem;margin-top:1rem}
-.pagination button:disabled{opacity:.5;cursor:default}
 footer{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
 @media(max-width:760px){.shop{grid-template-columns:1fr;gap:.75rem}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.sidebar h2,.sidebar .clear{grid-column:1/-1}.sidebar h2,.sidebar label{margin:0}.header-inner{flex-wrap:wrap;justify-content:space-between}.search{order:3;width:100%;max-width:none}.wrap{width:min(100% - 1.25rem,1320px)}}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product h3{font-size:.9rem}.toolbar select{max-width:52%}.hero{padding:1.15rem}}
