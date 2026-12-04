@@ -2,7 +2,9 @@ const get = id => document.getElementById(id);
 const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 const indexed = products.map(product => ({
   ...product,
-  searchable: normalize([product.title, product.code, product.brand, product.category].join(' '))
+  categories: [product.category, ...(product.otherCategories || [])],
+  searchable: normalize([product.title, product.code, product.brand, product.category,
+    ...(product.otherCategories || [])].join(' '))
 }));
 const byId = new Map(indexed.map(product => [product.id, product]));
 const brandOrder = [...new Set(indexed.map(product => product.brand))].sort((a, b) =>
@@ -24,7 +26,7 @@ function updateCategories() {
   const select = get('category');
   const current = select.value;
   const brand = get('brand').value;
-  const categories = [...new Set(indexed.filter(p => !brand || p.brand === brand).map(p => p.category))];
+  const categories = [...new Set(indexed.filter(p => !brand || p.brand === brand).flatMap(p => p.categories))];
   select.replaceChildren(new Option('Todas las categorías', ''));
   for (const value of categories.sort((a, b) => a.localeCompare(b, 'es'))) select.add(new Option(value, value));
   if (categories.includes(current)) select.value = current;
@@ -38,7 +40,15 @@ function card(product) {
     image.alt = '';
     image.loading = 'lazy';
     image.decoding = 'async';
-    article.append(image);
+    if (Number.isInteger(product.photoTile)) {
+      const frame = node('div', '', 'product-photo-tile');
+      image.style.left = (-100 * (product.photoTile % 8)) + '%';
+      image.style.top = (-100 * Math.floor(product.photoTile / 8)) + '%';
+      frame.append(image);
+      article.append(frame);
+    } else {
+      article.append(image);
+    }
   }
   const button = node('button', 'Agregar al carrito');
   button.setAttribute('aria-label', 'Agregar al carrito: ' + product.title + ' ' + product.code);
@@ -62,7 +72,7 @@ function render() {
   const brand = get('brand').value;
   const category = get('category').value;
   const filtered = indexed.filter(p => (!brand || p.brand === brand)
-    && (!category || p.category === category)
+    && (!category || p.categories.includes(category))
     && query.every(word => p.searchable.includes(word)));
   const sections = document.createDocumentFragment();
   for (const name of brandOrder) {
