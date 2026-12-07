@@ -43,6 +43,8 @@ function updateCategories() {
   if (categories.includes(current)) select.value = current;
 }
 
+const formatPYG = price => 'Gs. ' + String(price).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
 function card(product) {
   const article = node('article', '', 'product');
   if (product.photo) {
@@ -74,7 +76,13 @@ function card(product) {
       delete button.dataset.added;
     }, 900);
   };
-  article.append(node('span', product.brand, 'product-brand'), node('h3', product.title), node('p', product.code, 'meta'), button);
+  article.append(node('span', product.brand, 'product-brand'), node('h3', product.title), node('p', product.code, 'meta'));
+  if (Number.isFinite(product.pricePYG)) {
+    const price = node('strong', formatPYG(product.pricePYG), 'forever-price');
+    price.style.cssText = 'color:#166534;font-size:1.15rem;display:block;margin:.4rem 0';
+    article.append(price);
+  }
+  article.append(button);
   return article;
 }
 
@@ -103,8 +111,8 @@ function render() {
 function message() {
   return ['Hola AUDI, quisiera cotizar estos productos:', '',
     ...Array.from(order, ([id, quantity]) => {
-      const {brand, code, title} = byId.get(id);
-      return quantity + ' × ' + brand + ' · ' + code + ' · ' + title;
+      const {brand, code, title, pricePYG} = byId.get(id);
+      return quantity + ' × ' + brand + ' · ' + code + ' · ' + title + (Number.isFinite(pricePYG) ? ' · ' + formatPYG(pricePYG) + ' c/u' : '');
     }), '', '¿Me confirmás precios y disponibilidad? Gracias.'].join('\n');
 }
 
@@ -122,10 +130,11 @@ function updateCart(focusId, focusAction) {
   get('feedback').textContent = '';
   let nextFocus;
   for (const [id, quantity] of order) {
-    const {title, code, brand} = byId.get(id);
+    const {title, code, brand, pricePYG} = byId.get(id);
     const row = node('div', '', 'row item');
     const name = node('div');
     name.append(node('strong', title), node('div', brand + ' · ' + code, 'meta'));
+    if (Number.isFinite(pricePYG)) name.append(node('div', formatPYG(pricePYG) + ' c/u · Subtotal: ' + formatPYG(pricePYG * quantity), 'meta'));
     const controls = node('div', '', 'qty');
     const minus = node('button', '−');
     const plus = node('button', '+');
