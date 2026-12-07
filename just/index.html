@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es-PY"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audi | Just</title>
+<style>:root{font-family:system-ui,sans-serif;color:#142235;background:#f4f5f7;line-height:1.5}
+*{box-sizing:border-box}
+body{margin:0}
+.wrap{width:min(100% - 2rem,1100px);margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:1;background:#142235;color:white}
+.header-inner,.row{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.header-inner{padding-block:.85rem}
+.identity span{display:block;font-size:.875rem;color:#cbd5e1}
+button,.send{display:inline-block;background:#142235;color:white;border:0;border-radius:.55rem;font:inherit;font-weight:700;padding:.65rem .9rem;text-decoration:none;cursor:pointer}
+.site-header button{background:white;color:#142235;white-space:nowrap}
+#count{display:inline-block;background:#e6ebf1;border-radius:.4rem;margin-left:.2rem;padding-inline:.38rem}
+:focus-visible{outline:3px solid #b84c14;outline-offset:3px}
+.hero{background:#142235;color:white;border-radius:1.15rem;margin:1.25rem 0 1.65rem;padding:clamp(1.4rem,5vw,3.1rem)}
+.hero h1{font-size:clamp(2rem,6vw,4rem);line-height:1.05;margin:0}
+.hero p{margin:.8rem 0 0;color:#dbe4ef}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.75rem}
+.filters label{font-weight:650;min-width:0}
+input,select{width:100%;min-width:0;font:inherit;color:inherit;background:white;border:1px solid #b6c2d0;border-radius:.55rem;padding:.65rem;margin-top:.22rem}
+#results,.meta,footer{color:#506075}
+.brand-section{margin-bottom:2.25rem}
+.brand-section h2{font-size:1.5rem;margin:0 0 .65rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:.8rem}
+.product{display:flex;flex-direction:column;gap:.45rem;background:white;padding:.85rem;border:1px solid #dfe3e8;border-radius:.8rem;min-width:0}
+.product img{width:100%;height:155px;object-fit:contain;background:white;border-radius:.35rem}
+.product h3{font-size:1rem;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.meta{font-size:.875rem;overflow-wrap:anywhere}
+.product button{margin-top:auto;width:100%}
+.product button[data-added]{background:#146141}
+footer{padding-block:1.5rem;border-top:1px solid #dfe3e8}
+dialog{width:min(92vw,550px);max-height:85dvh;border:0;border-radius:1rem;color:#142235;padding:1.2rem}
+dialog::backdrop{background:#0d1927aa}
+dialog h2{margin:.25rem 0}
+.item{padding:.75rem 0;border-bottom:1px solid #dfe3e8}
+.qty{display:flex;align-items:center;gap:.45rem}
+.qty button{padding:.35rem .75rem}
+.send{background:#146141}
+[hidden]{display:none!important}
+@media(max-width:610px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1 / -1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product img{height:120px}.product button{font-size:.875rem;padding-inline:.3rem}}
+
+.product-photo-tile{position:relative;width:min(100%,155px);aspect-ratio:1;align-self:center;overflow:hidden;border-radius:.35rem}
+.product .product-photo-tile img{position:absolute;width:800%;height:800%;max-width:none;border-radius:0}
+@media(max-width:610px){.product-photo-tile{width:min(100%,120px)}}
+
+:root{font-family:system-ui,sans-serif;color:#192638;background:#f3f6f9}
+.wrap{width:min(100% - 2.5rem,1320px)}
+.site-header{background:#102238;position:relative}
+.header-inner{padding:1.1rem 0;gap:1.25rem}
+.identity{display:flex;align-items:center;gap:.8rem;white-space:nowrap}
+.identity strong{font-size:1.22rem;line-height:1.25}
+.identity .brand-logo{display:block;flex:none;width:78px;height:56px;object-fit:cover;border-radius:.55rem;background:#fff}
+.search{width:min(100%,590px);position:relative;margin-inline:auto}
+.search input{border:0;padding:.8rem 1rem;margin:0;background:#fff;color:#152b40}
+.site-header #open{background:#a5f0dd;color:#102238}
+.site-header #count{background:#15394a;color:white}
+.hero{margin:1.4rem 0;padding:1.5rem 1.65rem;background:#d9f6ee;color:#102b40;border:1px solid #c7eadf;border-radius:1rem}
+.hero h1{font-size:clamp(1.8rem,4vw,2.85rem);letter-spacing:-.045em}
+.hero p{color:#355564;margin:.45rem 0 0}
+.quick{display:flex;gap:.55rem;overflow:auto;margin:1rem 0 1.4rem;padding:0 0 .25rem}
+.quick button,.clear{background:#fff;color:#253d50;border:1px solid #d5e0e8;white-space:nowrap;font-size:.9rem}
+.quick button[aria-pressed=true]{background:#102238;color:white;border-color:#102238}
+.shop{display:grid;grid-template-columns:224px minmax(0,1fr);gap:1.15rem;margin-bottom:2rem}
+.sidebar{background:#fff;border:1px solid #dce5ed;border-radius:.8rem;padding:1rem;height:max-content}
+.sidebar h2{font-size:1.03rem;margin:0 0 .85rem}
+.sidebar label{display:block;font-size:.9rem;font-weight:700;margin:.65rem 0}
+.sidebar .clear{margin-top:.45rem;width:100%}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-bottom:.7rem}
+.toolbar select{width:auto;margin:0;background:white;font-size:.9rem}
+#results{margin:0;font-weight:650;font-size:.9rem}
+.grid{gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,185px),1fr))}
+.product{gap:.45rem;padding:.85rem;border:1px solid #dce5ed;box-shadow:0 2px 5px #11223509}
+.product-brand{color:#126957;font-weight:750;font-size:.78rem}
+.product .meta{margin:0 0 .25rem}
+.product button,.send{background:#176758;color:white}
+footer{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:760px){.shop{grid-template-columns:1fr;gap:.75rem}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.sidebar h2,.sidebar .clear{grid-column:1/-1}.sidebar h2,.sidebar label{margin:0}.header-inner{flex-wrap:wrap;justify-content:space-between}.search{order:3;width:100%;max-width:none}.wrap{width:min(100% - 1.25rem,1320px)}}
+@media(max-width:560px){.identity .brand-logo{width:62px;height:45px}.identity{gap:.55rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product h3{font-size:.9rem}.toolbar select{max-width:52%}.hero{padding:1.15rem}}
+</style>
+<style>
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+}
+.quote-guide {
+  padding: 1rem 1.2rem;
+  border-radius: .8rem;
+  background: #124c3b;
+  color: #fff;
+}
+.quote-guide h2 { margin: 0; font-size: 1.2rem; }
+.quote-guide ol {
+  display: grid;
+  gap: .45rem;
+  margin: .65rem 0;
+  padding-inline-start: 1.45rem;
+  font-size: .95rem;
+}
+.quote-guide li::marker { color: #a7f3d0; font-weight: 800; }
+.hero .quote-guide p { margin: 0; color: #d1fae5; font-size: .88rem; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+}
+</style>
+</head>
+<body>
+<a href="https://wa.me/595975300600?text=Hola%20Audi,%20quiero%20consultar%20por%20un%20producto"
+target="_blank"
+rel="noopener noreferrer"
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px 22px;
+border-radius:50px;
+font-size:16px;
+font-weight:bold;
+text-decoration:none;
+box-shadow:0 4px 15px rgba(0,0,0,0.3);
+z-index:9999;
+">
+💬 Chatear con Audi
+</a>
+<header class="site-header"><div class="wrap header-inner">
+<div class="identity"><img class="brand-logo" src="data:image/webp;base64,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" width="78" height="56" alt=""><div><strong>Audi Electrónica</strong><span>Tu vendedor de confianza</span><a href="https://wa.me/595975300600" target="_blank" rel="noopener noreferrer" style="display:block;color:#86efac;font-size:0.9rem;font-weight:600;text-decoration:none;margin-top:4px" aria-label="Envía un mensaje a Audi por WhatsApp">WhatsApp: +595 975 300 600</a></div></div>
+<label class="search"><input type="search" id="search" aria-label="Buscar producto" placeholder="Buscar por producto, marca o código"></label>
+<button type="button" id="open">Carrito <span id="count">0</span></button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <div><h1>Catálogo Just</h1><p>Elegí tus productos y pedí una cotización por WhatsApp.</p></div>
+  <aside class="quote-guide" aria-labelledby="quote-guide-title">
+    <h2 id="quote-guide-title">Pedí tu cotización en 3 pasos</h2>
+    <ol>
+      <li>Elegí los productos que te interesan.</li>
+      <li>Tocá <strong>Agregar al carrito</strong> en cada producto.</li>
+      <li>Abrí el <strong>Carrito</strong> arriba a la derecha y tocá <strong>Enviar pedido por WhatsApp</strong>.</li>
+    </ol>
+    <p>Tu pedido se carga en WhatsApp. Audi confirma los precios y la disponibilidad.</p>
+  </aside>
+</section>
+<section aria-label="Envíos y medios de pago" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:0 0 18px;padding:12px;border:1px solid #cbd5e1;border-radius:12px;background:#f1f5f9;color:#172233">
+<div style="padding:6px 10px"><strong style="display:block;margin-bottom:5px">🚚 Envíos y encomiendas</strong><div>🇵🇾 Envíos a todo Paraguay</div><div>🇦🇷 Encomiendas a Argentina</div></div>
+<div style="padding:6px 10px"><strong style="display:block;margin-bottom:5px">💳 Medios de pago</strong><div>Mercado Pago · Dólar digital</div><div>Efectivo: dólares, reales y guaraníes</div><div>Transferencias bancarias</div><a href="https://wa.me/595975300600?text=Hola%20Audi%2C%20quiero%20consultar%20sobre%20env%C3%ADos%20y%20medios%20de%20pago" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:5px;color:#166534;font-weight:600">Consultar por WhatsApp</a></div>
+</section>
+
+<section style="padding:14px;margin:0 0 18px;border:1px solid #cbd5e1;border-radius:12px;background:#f0fdf4"><strong>Precios de referencia en pesos argentinos (AR$)</strong><p>Lista de venta al público P09 de Just Argentina, del 13/08 al 09/09/2026. No son precios vigentes confirmados: consultá antes de comprar. Las presentaciones y el stock pueden variar. Fotografías de referencia por producto; pueden no coincidir con el tamaño indicado.</p><a href="https://catalogo.justargentina.com/?page=1" target="_blank" rel="noopener">Catálogo oficial</a> · <a href="https://novedades-just.com.ar/ListaPrecios.pdf" target="_blank" rel="noopener">Lista de precios P09</a><p>Productos de uso externo según indicaciones del fabricante; no sustituyen la atención médica.</p></section><nav id="quick" class="quick" aria-label="Categorías"><button type="button" data-category="">Todos los productos Just</button></nav>
+<div id="shop" class="shop">
+<aside class="sidebar" aria-labelledby="filters"><h2 id="filters">Filtrar productos</h2>
+<label>Categoría<select id="category"><option value="">Todas las categorías</option></select></label>
+<label>Marca<select id="brand"><option value="">Todas las marcas</option></select></label>
+<button id="clear" class="clear" type="button">Limpiar filtros</button>
+</aside>
+<section aria-label="Productos"><div class="toolbar"><p id="results" role="status"></p><select id="sort" aria-label="Ordenar productos"><option value="">Orden del catálogo</option><option value="az">Nombre de A a Z</option><option value="za">Nombre de Z a A</option></select></div>
+<div id="catalog"></div>
+</section></div>
+</main>
+<footer class="wrap"><span>Audi Electrónica · Encarnación, Paraguay</span><span>WhatsApp +595 975 300 600</span></footer>
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="row"><h2 id="cart-title">Tu pedido</h2><button type="button" id="close">Cerrar</button></div>
+  <div id="items"></div>
+  <p id="total"></p>
+  <a class="send" id="send" target="_blank" rel="noopener" hidden>Enviar pedido por WhatsApp</a>
+  <button type="button" id="copy" hidden>Copiar pedido</button>
+  <p id="feedback" role="status"></p>
+</dialog>
+
+
+
+
+
+<script>const products=[{"id":"Just|5900","brand":"Just","category":"Aromaterapia","code":"5900","title":"Difusor Pebble","priceARS":104500,"page":0,"photo":""},{"id":"Just|5905","brand":"Just","category":"Aromaterapia","code":"5905","title":"Difusor Orbit","priceARS":49900,"page":0,"photo":""},{"id":"Just|1010","brand":"Just","category":"Aromaterapia","code":"1010","title":"Aceite Esencial de Lavanda 10 ml","priceARS":58500,"page":27,"photo":"fotos/p27.jpg"},{"id":"Just|1011","brand":"Just","category":"Aromaterapia","code":"1011","title":"Aceite Esencial de Limón 10 ml","priceARS":39800,"page":29,"photo":"fotos/p29.jpg"},{"id":"Just|1013","brand":"Just","category":"Aromaterapia","code":"1013","title":"Aceite Esencial de Naranja 10 ml","priceARS":39800,"page":35,"photo":"fotos/p35.jpg"},{"id":"Just|1014","brand":"Just","category":"Aromaterapia","code":"1014","title":"Aceite Esencial de Eucalipto 10 ml","priceARS":45400,"page":21,"photo":"fotos/p21.jpg"},{"id":"Just|1015","brand":"Just","category":"Aromaterapia","code":"1015","title":"Aceite Esencial de Neroli 10 ml","priceARS":65000,"page":37,"photo":"fotos/p37.jpg"},{"id":"Just|1017","brand":"Just","category":"Aromaterapia","code":"1017","title":"Aceite Esencial de Romero 10 ml","priceARS":58500,"page":41,"photo":"fotos/p41.jpg"},{"id":"Just|1018","brand":"Just","category":"Aromaterapia","code":"1018","title":"Aceite Esencial de Jazmín 10 ml","priceARS":58500,"page":25,"photo":"fotos/p25.jpg"},{"id":"Just|1019","brand":"Just","category":"Aromaterapia","code":"1019","title":"Aceite Esencial de Manzanilla 10 ml","priceARS":58500,"page":33,"photo":"fotos/p33.jpg"},{"id":"Just|1020","brand":"Just","category":"Aromaterapia","code":"1020","title":"Aceite Esencial de Geranio 10 ml","priceARS":58500,"page":23,"photo":"fotos/p23.jpg"},{"id":"Just|1021","brand":"Just","category":"Aromaterapia","code":"1021","title":"Aceite Esencial de Bergamota 10 ml","priceARS":39900,"page":19,"photo":"fotos/p19.jpg"},{"id":"Just|1024","brand":"Just","category":"Aromaterapia","code":"1024","title":"Aromablends - Aceite Corporal 120 ml","priceARS":37500,"page":45,"photo":"fotos/p45.jpg"},{"id":"Just|1025","brand":"Just","category":"Aromaterapia","code":"1025","title":"Aromablends - Bruma Corporal 200 ml + 2 botellas 20 ml","priceARS":24200,"page":47,"photo":"fotos/p47.jpg"},{"id":"Just|1026","brand":"Just","category":"Aromaterapia","code":"1026","title":"Aromablends - Loción Cremosa Corporal 200 ml","priceARS":37500,"page":49,"photo":"fotos/p49.jpg"},{"id":"Just|1031","brand":"Just","category":"Bienestar emocional","code":"1031","title":"Harmony+ 10 ml","priceARS":59600,"page":57,"photo":"fotos/p57.jpg"},{"id":"Just|1066","brand":"Just","category":"Bienestar emocional","code":"1066","title":"Gardenia Nights 4 ml","priceARS":38800,"page":65,"photo":"fotos/p65.jpg"},{"id":"Just|1052","brand":"Just","category":"Bienestar emocional","code":"1052","title":"3 Mentas 10 ml","priceARS":58500,"page":77,"photo":"fotos/p77.jpg"},{"id":"Just|1059","brand":"Just","category":"Bienestar emocional","code":"1059","title":"Aceite Esencial de Litsea Cubeba 10 ml","priceARS":39900,"page":31,"photo":"fotos/p31.jpg"},{"id":"Just|1062","brand":"Just","category":"Bienestar emocional","code":"1062","title":"S.O.S. Motivation 4 ml","priceARS":38800,"page":75,"photo":"fotos/p75.jpg"},{"id":"Just|1500","brand":"Just","category":"Bienestar emocional","code":"1500","title":"Essential³ 15 ml","priceARS":113700,"page":0,"photo":""},{"id":"Just|2000","brand":"Just","category":"Bienestar emocional","code":"2000","title":"Esencia para Baño de Sándalo 50 ml","priceARS":73800,"page":81,"photo":"fotos/p81.jpg"},{"id":"Just|2001","brand":"Just","category":"Bienestar emocional","code":"2001","title":"Esencia para Baño de Melisa 50 ml","priceARS":76200,"page":63,"photo":"fotos/p63.jpg"},{"id":"Just|2102","brand":"Just","category":"Bienestar emocional","code":"2102","title":"Espuma de Baño con Hipérico y Bergamota 250 ml","priceARS":71500,"page":55,"photo":"fotos/p55.jpg"},{"id":"Just|2200","brand":"Just","category":"Bienestar emocional","code":"2200","title":"Anti-Stress 20 ml","priceARS":130600,"page":53,"photo":"fotos/p53.jpg"},{"id":"Just|2201","brand":"Just","category":"Bienestar emocional","code":"2201","title":"Anti-Stress 10 ml","priceARS":82900,"page":53,"photo":"fotos/p53.jpg"},{"id":"Just|2203","brand":"Just","category":"Bienestar emocional","code":"2203","title":"Revitalizador Guduchi 10 ml","priceARS":85900,"page":71,"photo":"fotos/p71.jpg"},{"id":"Just|4151","brand":"Just","category":"Bienestar emocional","code":"4151","title":"Gel de Ducha de Lavanda 150 g","priceARS":38500,"page":69,"photo":"fotos/p69.jpg"},{"id":"Just|4152","brand":"Just","category":"Bienestar emocional","code":"4152","title":"Gel de Ducha Harmony+ 150 g","priceARS":38500,"page":59,"photo":"fotos/p59.jpg"},{"id":"Just|4153","brand":"Just","category":"Bienestar emocional","code":"4153","title":"Gel de Ducha de Verbena y Lima 150 g","priceARS":38500,"page":79,"photo":"fotos/p79.jpg"},{"id":"Just|4223","brand":"Just","category":"Bienestar emocional","code":"4223","title":"Loción Corporal Harmony+ 150 g","priceARS":38500,"page":61,"photo":"fotos/p61.jpg"},{"id":"Just|4321","brand":"Just","category":"Bienestar emocional","code":"4321","title":"Aroma Care Vitality 75 ml","priceARS":34200,"page":73,"photo":"fotos/p73.jpg"},{"id":"Just|4322","brand":"Just","category":"Bienestar emocional","code":"4322","title":"Aroma Care Relax 75 ml","priceARS":34200,"page":67,"photo":"fotos/p67.jpg"},{"id":"Just|3000","brand":"Just","category":"Bienestar físico","code":"3000","title":"Óleo 31 20 ml","priceARS":78100,"page":85,"photo":"fotos/p85.jpg"},{"id":"Just|3001","brand":"Just","category":"Bienestar físico","code":"3001","title":"Óleo 31 50 ml","priceARS":112900,"page":85,"photo":"fotos/p85.jpg"},{"id":"Just|3004","brand":"Just","category":"Bienestar físico","code":"3004","title":"Crema Herbal 31 10 g","priceARS":51100,"page":87,"photo":"fotos/p87.jpg"},{"id":"Just|3100","brand":"Just","category":"Bienestar físico","code":"3100","title":"Bálsamo - Loción con Árnica y Hamamelis 290 ml","priceARS":53900,"page":91,"photo":"fotos/p91.jpg"},{"id":"Just|3300","brand":"Just","category":"Cuidado femenino","code":"3300","title":"Deo Intim - Gel para la Higiene Íntima 250 ml","priceARS":84400,"page":95,"photo":"fotos/p95.jpg"},{"id":"Just|3302","brand":"Just","category":"Cuidado femenino","code":"3302","title":"Gel Intim - Gel Humectante de Soja 30 g","priceARS":53900,"page":99,"photo":"fotos/p99.jpg"},{"id":"Just|3403","brand":"Just","category":"Bienestar físico","code":"3403","title":"Esencia para Baño de Equinácea y Ginseng 50 ml","priceARS":76200,"page":89,"photo":"fotos/p89.jpg"},{"id":"Just|3404","brand":"Just","category":"Cuidado del cuerpo","code":"3404","title":"Hand Gel con Naranja y Tilo 50 g","priceARS":17600,"page":203,"photo":"fotos/p203.jpg"},{"id":"Just|4313","brand":"Just","category":"Cuidado del cuerpo","code":"4313","title":"Insect Spray - Repelente de Insectos 75 ml","priceARS":44100,"page":179,"photo":"fotos/p179.jpg"},{"id":"Just|3500","brand":"Just","category":"Bienestar físico","code":"3500","title":"Crema de Enebro 96 g","priceARS":68900,"page":103,"photo":"fotos/p103.jpg"},{"id":"Just|3504","brand":"Just","category":"Cuidado del cuerpo","code":"3504","title":"Crema San Activ con Sales del Mar Muerto 100 g","priceARS":73000,"page":173,"photo":"fotos/p173.jpg"},{"id":"Just|3508","brand":"Just","category":"Bienestar físico","code":"3508","title":"Gel Cremoso de Consuelda 60 g","priceARS":57300,"page":105,"photo":"fotos/p105.jpg"},{"id":"Just|3510","brand":"Just","category":"Bienestar físico","code":"3510","title":"Gel Cremoso de Árnica 60 g","priceARS":60500,"page":107,"photo":"fotos/p107.jpg"},{"id":"Just|3512","brand":"Just","category":"Manos, pies y piernas","code":"3512","title":"Venen Gel - Gel Cremoso para Piernas 60 g","priceARS":67900,"page":221,"photo":"fotos/p221.jpg"},{"id":"Just|3600","brand":"Just","category":"Bienestar físico","code":"3600","title":"Eucasol - Spray de Eucalipto 75 ml","priceARS":78200,"page":109,"photo":"fotos/p109.jpg"},{"id":"Just|3602","brand":"Just","category":"Bienestar físico","code":"3602","title":"Crema de Tomillo 96 g","priceARS":68900,"page":111,"photo":"fotos/p111.jpg"},{"id":"Just|3604","brand":"Just","category":"Bienestar físico","code":"3604","title":"Esencia para Baño de Tomillo 50 ml","priceARS":76200,"page":113,"photo":"fotos/p113.jpg"},{"id":"Just|4003","brand":"Just","category":"Cuidado del cabello","code":"4003","title":"Shampoo San Activ con Sales del Mar Muerto 250 ml","priceARS":73000,"page":195,"photo":"fotos/p195.jpg"},{"id":"Just|4011","brand":"Just","category":"Cuidado del cabello","code":"4011","title":"Máscara Capilar con Arándanos y Castaño 100 g","priceARS":57300,"page":199,"photo":"fotos/p199.jpg"},{"id":"Just|4012","brand":"Just","category":"Cuidado del cabello","code":"4012","title":"Loción Capilar con Epilobio y Romero 30 ml","priceARS":70800,"page":197,"photo":"fotos/p197.jpg"},{"id":"Just|4013","brand":"Just","category":"Cuidado del cabello","code":"4013","title":"Shampoo de Tea Tree, Manuca y Rosalina 150 ml","priceARS":63100,"page":193,"photo":"fotos/p193.jpg"},{"id":"Just|4014","brand":"Just","category":"Cuidado del cabello","code":"4014","title":"Sérum Reparador Capilar - Nuez Verde y Camelina 75 ml","priceARS":67900,"page":201,"photo":"fotos/p201.jpg"},{"id":"Just|3007","brand":"Just","category":"Cuidado del cuerpo","code":"3007","title":"Aceite Care & Repair 25 ml","priceARS":57300,"page":171,"photo":"fotos/p171.jpg"},{"id":"Just|4110","brand":"Just","category":"Cuidado del cuerpo","code":"4110","title":"Aceite Esencial de Tea Tree, Manuca y Rosalina 10 ml","priceARS":94500,"page":175,"photo":"fotos/p175.jpg"},{"id":"Just|4111","brand":"Just","category":"Cuidado del cuerpo","code":"4111","title":"Crema de Tea Tree, Manuca y Rosalina 60 g","priceARS":73000,"page":177,"photo":"fotos/p177.jpg"},{"id":"Just|4114","brand":"Just","category":"Cuidado del cuerpo","code":"4114","title":"Crema de Caléndula 100 g","priceARS":74700,"page":165,"photo":"fotos/p165.jpg"},{"id":"Just|4116","brand":"Just","category":"Cuidado del cuerpo","code":"4116","title":"Body Fresh - Gel con Salvia 96 g","priceARS":55600,"page":0,"photo":""},{"id":"Just|4117","brand":"Just","category":"Cuidado del cuerpo","code":"4117","title":"Lamelloderm - Crema con Cardiospermum y Regaliz 30 g","priceARS":65100,"page":169,"photo":"fotos/p169.jpg"},{"id":"Just|4121","brand":"Just","category":"Cuidado del cuerpo","code":"4121","title":"Crema Herbal Corporal de Lavanda 60 g","priceARS":65100,"page":167,"photo":"fotos/p167.jpg"},{"id":"Just|4122","brand":"Just","category":"Cuidado del rostro","code":"4122","title":"Crema Blanqueadora de Jackfruit 25 g","priceARS":57300,"page":137,"photo":"fotos/p137.jpg"},{"id":"Just|4148","brand":"Just","category":"Cuidado del cuerpo","code":"4148","title":"De-Tox Gel Exfoliante 150 g","priceARS":87900,"page":181,"photo":"fotos/p181.jpg"},{"id":"Just|4206","brand":"Just","category":"Cuidado del cuerpo","code":"4206","title":"Antitranspirante de Malva 50 g","priceARS":35600,"page":161,"photo":"fotos/p161.jpg"},{"id":"Just|4213","brand":"Just","category":"Cuidado del cuerpo","code":"4213","title":"Espuma de Baño con Miel, Leche y Arroz 250 ml","priceARS":71500,"page":153,"photo":"fotos/p153.jpg"},{"id":"Just|4214","brand":"Just","category":"Cuidado del cuerpo","code":"4214","title":"Loción Cremosa Corporal de Almendras 250 ml","priceARS":73000,"page":159,"photo":"fotos/p159.jpg"},{"id":"Just|4221","brand":"Just","category":"Cuidado del cuerpo","code":"4221","title":"Body Butter de Sándalo 110 g","priceARS":57300,"page":157,"photo":"fotos/p157.jpg"},{"id":"Just|4304","brand":"Just","category":"Cuidado del cuerpo","code":"4304","title":"Antitranspirante de Edelweiss 50 g","priceARS":35600,"page":163,"photo":"fotos/p163.jpg"},{"id":"Just|4102","brand":"Just","category":"Bebés y niños","code":"4102","title":"Baby & Kids Crema Dermoprotectora 60 g","priceARS":19000,"page":191,"photo":"fotos/p191.jpg"},{"id":"Just|4103","brand":"Just","category":"Bebés y niños","code":"4103","title":"Baby & Kids Baño y Shampoo Corporal 125 g","priceARS":19800,"page":189,"photo":"fotos/p189.jpg"},{"id":"Just|4640","brand":"Just","category":"Cuidado del rostro","code":"4640","title":"Gel Purificante de Moambe Amarillo 25 g","priceARS":42500,"page":151,"photo":"fotos/p151.jpg"},{"id":"Just|4642","brand":"Just","category":"Cuidado del rostro","code":"4642","title":"Tónico Astringente Facial Sauce Blanco y Hamamelis 125 ml","priceARS":76200,"page":149,"photo":"fotos/p149.jpg"},{"id":"Just|4643","brand":"Just","category":"Cuidado del rostro","code":"4643","title":"Gel Limpiador Facial Sauce Blanco y Tea Tree 125 ml","priceARS":76200,"page":147,"photo":"fotos/p147.jpg"},{"id":"Just|4664","brand":"Just","category":"Cuidado del rostro","code":"4664","title":"Men Care - Gel Cremoso Facial 2 en 1 55 g","priceARS":41200,"page":145,"photo":"fotos/p145.jpg"},{"id":"Just|4670","brand":"Just","category":"Cuidado del rostro","code":"4670","title":"Crema de Caléndula para Labios 10 g","priceARS":42800,"page":141,"photo":"fotos/p141.jpg"},{"id":"Just|4692","brand":"Just","category":"Cuidado del rostro","code":"4692","title":"Sun Care Crema Facial FPS30 25 g","priceARS":41800,"page":143,"photo":"fotos/p143.jpg"},{"id":"Just|4693","brand":"Just","category":"Vital Just","code":"4693","title":"Gel Limpiador Vital Just 100 g","priceARS":75900,"page":125,"photo":"fotos/p125.jpg"},{"id":"Just|4694","brand":"Just","category":"Vital Just","code":"4694","title":"Desmaquillante Micelar Vital Just 150 ml","priceARS":76600,"page":123,"photo":"fotos/p123.jpg"},{"id":"Just|4695","brand":"Just","category":"Vital Just","code":"4695","title":"Crema de Día Vital Just 50 g","priceARS":119600,"page":131,"photo":"fotos/p131.jpg"},{"id":"Just|4696","brand":"Just","category":"Vital Just","code":"4696","title":"Crema de Noche Vital Just 50 g","priceARS":119600,"page":133,"photo":"fotos/p133.jpg"},{"id":"Just|4697","brand":"Just","category":"Vital Just","code":"4697","title":"Crema 24 h Día y Noche Vital Just 50 g","priceARS":130500,"page":135,"photo":"fotos/p135.jpg"},{"id":"Just|4698","brand":"Just","category":"Vital Just","code":"4698","title":"Sérum Cuidado Intensivo Vital Just 30 g","priceARS":134300,"page":127,"photo":"fotos/p127.jpg"},{"id":"Just|4699","brand":"Just","category":"Vital Just","code":"4699","title":"Crema Contorno de Ojos Vital Just 30 g","priceARS":138500,"page":129,"photo":"fotos/p129.jpg"},{"id":"Just|3513","brand":"Just","category":"Manos, pies y piernas","code":"3513","title":"Alpencreme 50 g","priceARS":51300,"page":155,"photo":"fotos/p155.jpg"},{"id":"Just|4701","brand":"Just","category":"Manos, pies y piernas","code":"4701","title":"Crema de Manzanilla para Manos 100 g","priceARS":57300,"page":205,"photo":"fotos/p205.jpg"},{"id":"Just|4702","brand":"Just","category":"Manos, pies y piernas","code":"4702","title":"Sérum para Manos con Peonía y Gayuba","priceARS":51500,"page":207,"photo":"fotos/p207.jpg"},{"id":"Just|4753","brand":"Just","category":"Manos, pies y piernas","code":"4753","title":"Pedicream - Crema para Pies 96 g","priceARS":57300,"page":213,"photo":"fotos/p213.jpg"},{"id":"Just|4754","brand":"Just","category":"Manos, pies y piernas","code":"4754","title":"Pedibalm - Loción para Piernas 150 g","priceARS":69700,"page":215,"photo":"fotos/p215.jpg"},{"id":"Just|4756","brand":"Just","category":"Manos, pies y piernas","code":"4756","title":"Pedibon - Desodorante para Pies 75 ml","priceARS":39200,"page":217,"photo":"fotos/p217.jpg"},{"id":"Just|4757","brand":"Just","category":"Manos, pies y piernas","code":"4757","title":"Spray de Tea Tree, Manuca y Rosalina 75 ml","priceARS":57300,"page":219,"photo":"fotos/p219.jpg"},{"id":"Just|5509","brand":"Just","category":"Viajeros","code":"5509","title":"Bálsamo de Árnica y Hamamelis 45 ml","priceARS":14000,"page":91,"photo":"fotos/p91.jpg"},{"id":"Just|5510","brand":"Just","category":"Viajeros","code":"5510","title":"Deo Intim con Germen de Trigo y Manzanilla 40 g","priceARS":15200,"page":95,"photo":"fotos/p95.jpg"},{"id":"Just|5514","brand":"Just","category":"Viajeros","code":"5514","title":"Eucasol - Spray de Eucalipto 15 ml","priceARS":26900,"page":109,"photo":"fotos/p109.jpg"},{"id":"Just|5554","brand":"Just","category":"Viajeros","code":"5554","title":"Crema de Enebro 25 g","priceARS":24900,"page":103,"photo":"fotos/p103.jpg"},{"id":"Just|5555","brand":"Just","category":"Viajeros","code":"5555","title":"Crema Herbal Corporal de Lavanda 25 g","priceARS":32600,"page":167,"photo":"fotos/p167.jpg"},{"id":"Just|5556","brand":"Just","category":"Viajeros","code":"5556","title":"Crema de Caléndula 25 g","priceARS":25000,"page":165,"photo":"fotos/p165.jpg"},{"id":"Just|5557","brand":"Just","category":"Viajeros","code":"5557","title":"Crema de Manzanilla para Manos 25 g","priceARS":20200,"page":205,"photo":"fotos/p205.jpg"},{"id":"Just|5558","brand":"Just","category":"Viajeros","code":"5558","title":"Crema de Tomillo 25 g","priceARS":25000,"page":111,"photo":"fotos/p111.jpg"},{"id":"Just|5559","brand":"Just","category":"Viajeros","code":"5559","title":"Pedicream - Crema para Pies 25 g","priceARS":20800,"page":213,"photo":"fotos/p213.jpg"},{"id":"Just|5560","brand":"Just","category":"Viajeros","code":"5560","title":"Crema Herbal Corporal Tea Tree 25 g","priceARS":29200,"page":177,"photo":"fotos/p177.jpg"},{"id":"Just|5561","brand":"Just","category":"Viajeros","code":"5561","title":"Gel Cremoso Herbal Corporal Árnica 25 g","priceARS":26200,"page":107,"photo":"fotos/p107.jpg"},{"id":"Just|SET-01","brand":"Just","category":"Sets","code":"SET-01","title":"Introducción a una Vida Saludable","priceARS":164900,"page":0,"photo":""},{"id":"Just|SET-02","brand":"Just","category":"Sets","code":"SET-02","title":"Vital Just - Set Básico","priceARS":280300,"page":0,"photo":""},{"id":"Just|SET-03","brand":"Just","category":"Sets","code":"SET-03","title":"Cuidado de Pieles Oleosas y con Acné","priceARS":165600,"page":0,"photo":""},{"id":"Just|SET-04","brand":"Just","category":"Sets","code":"SET-04","title":"Bienestar Emocional","priceARS":150200,"page":0,"photo":""},{"id":"Just|SET-05","brand":"Just","category":"Sets","code":"SET-05","title":"Introducción a la Aromaterapia","priceARS":164600,"page":0,"photo":""},{"id":"Just|SET-06","brand":"Just","category":"Sets","code":"SET-06","title":"Primeros Auxilios de la Naturaleza","priceARS":181500,"page":0,"photo":""},{"id":"Just|SET-07","brand":"Just","category":"Sets","code":"SET-07","title":"El Placer de Respirar Libremente","priceARS":189900,"page":0,"photo":""},{"id":"Just|SET-08","brand":"Just","category":"Sets","code":"SET-08","title":"Cuidados del Movimiento","priceARS":205900,"page":0,"photo":""},{"id":"Just|SET-09","brand":"Just","category":"Sets","code":"SET-09","title":"Cuidado de los Niños","priceARS":170800,"page":0,"photo":""},{"id":"Just|SET-10","brand":"Just","category":"Sets","code":"SET-10","title":"Cuidado del Bebé","priceARS":97700,"page":0,"photo":""},{"id":"Just|SET-11","brand":"Just","category":"Sets","code":"SET-11","title":"Cuidado de Pies y Piernas","priceARS":141300,"page":0,"photo":""},{"id":"Just|SET-12","brand":"Just","category":"Sets","code":"SET-12","title":"Spa de Manos","priceARS":167200,"page":0,"photo":""},{"id":"Just|REF-39","brand":"Just","category":"Aromaterapia","code":"REF-39","title":"Aceite Esencial de Palmarosa","priceARS":null,"page":39,"photo":"fotos/p39.jpg"},{"id":"Just|REF-101","brand":"Just","category":"Bienestar físico","code":"REF-101","title":"Esencia para Baño de Enebro","priceARS":null,"page":101,"photo":"fotos/p101.jpg"},{"id":"Just|REF-93","brand":"Just","category":"Bienestar físico","code":"REF-93","title":"Espuma de Baño con Flores de Heno de Montaña y Edelweiss","priceARS":null,"page":93,"photo":"fotos/p93.jpg"},{"id":"Just|REF-97","brand":"Just","category":"Cuidado femenino","code":"REF-97","title":"Sérum Hidratante Care Intim con Manzanilla y Avena","priceARS":null,"page":97,"photo":"fotos/p97.jpg"},{"id":"Just|REF-139","brand":"Just","category":"Cuidado del rostro","code":"REF-139","title":"Crema de Malva para el Rostro","priceARS":null,"page":139,"photo":"fotos/p139.jpg"},{"id":"Just|REF-183","brand":"Just","category":"Cuidado del cuerpo","code":"REF-183","title":"Shaping Fluid","priceARS":null,"page":183,"photo":"fotos/p183.jpg"},{"id":"Just|REF-185","brand":"Just","category":"Cuidado del cuerpo","code":"REF-185","title":"Lifting Fluid","priceARS":null,"page":185,"photo":"fotos/p185.jpg"},{"id":"Just|REF-187","brand":"Just","category":"Cuidado del cuerpo","code":"REF-187","title":"Espuma de Baño con Algas Marinas y Té Verde","priceARS":null,"page":187,"photo":"fotos/p187.jpg"},{"id":"Just|REF-209","brand":"Just","category":"Manos, pies y piernas","code":"REF-209","title":"Pediscrub - Crema Exfoliante para Pies","priceARS":null,"page":209,"photo":"fotos/p209.jpg"},{"id":"Just|REF-211","brand":"Just","category":"Manos, pies y piernas","code":"REF-211","title":"Pedibath - Baño para Pies","priceARS":null,"page":211,"photo":"fotos/p211.jpg"}];
+const get = id => document.getElementById(id);
+const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+const retiredProductIds = new Set([
+  "mayorista|AUD-0354C5EF",
+  "mayorista|AUD-C1CE668D",
+  "mayorista|AUD-13478CCF",
+  "mayorista|AUD-F9AD5B1A",
+  "mayorista|AUD-8C1BB785",
+  "mayorista|AUD-398534FD",
+  "mayorista|AUD-F61E2997",
+  "Mondial|7898578154330",
+  "Megastar|CG522"
+]);
+const indexed = products.filter(product => !retiredProductIds.has(product.id)).map(product => ({
+  ...product,
+  categories: [product.category, ...(product.otherCategories || [])],
+  searchable: normalize([product.title, product.code, product.brand, product.category,
+    ...(product.otherCategories || [])].join(' '))
+}));
+const byId = new Map(indexed.map(product => [product.id, product]));
+const brandOrder = [...new Set(indexed.map(product => product.brand))].sort((a, b) =>
+  a === 'Megastar' ? -1 : b === 'Megastar' ? 1 : a.localeCompare(b, 'es')
+);
+const order = new Map();
+
+function node(tag, value, className) {
+  const element = document.createElement(tag);
+  if (value) element.textContent = value;
+  if (className) element.className = className;
+  if (tag === 'button') element.type = 'button';
+  return element;
+}
+
+for (const brand of brandOrder) get('brand').add(new Option(brand, brand));
+
+function updateCategories() {
+  const select = get('category');
+  const current = select.value;
+  const brand = get('brand').value;
+  const categories = [...new Set(indexed.filter(p => !brand || p.brand === brand).flatMap(p => p.categories))];
+  select.replaceChildren(new Option('Todas las categorías', ''));
+  for (const value of categories.sort((a, b) => a.localeCompare(b, 'es'))) select.add(new Option(value, value));
+  if (categories.includes(current)) select.value = current;
+}
+
+const formatARS = price => 'AR$ '+price.toLocaleString('es-AR');
+function card(product) {
+  const article = node('article', '', 'product');
+  if (product.photo) {
+    const image=node('img');image.src=product.photo;image.alt=product.title;image.loading='lazy';image.onerror=()=>image.remove();article.append(image);
+  }
+  const button = node('button', 'Agregar al carrito');
+  button.setAttribute('aria-label', 'Agregar al carrito: ' + product.title + ' ' + product.code);
+  let timer;
+  button.onclick = () => {
+    change(product.id, 1);
+    button.textContent = 'Agregado ✓';
+    button.dataset.added = '';
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      button.textContent = 'Agregar al carrito';
+      delete button.dataset.added;
+    }, 900);
+  };
+  article.append(node('span', product.brand, 'product-brand'), node('h3', product.title), node('p', product.code, 'meta'));
+  const price=node('strong',Number.isFinite(product.priceARS)?formatARS(product.priceARS):'Consultar precio','forever-price');price.style.cssText='color:#166534;font-size:1.15rem;display:block;margin:.4rem 0';article.append(price);
+  article.append(node('p',Number.isFinite(product.priceARS)?'Precio de referencia · P09/2026':'Disponibilidad y precio a confirmar','meta'));
+  article.append(button);
+  return article;
+}
+
+function render() {
+  const query = normalize(get('search').value.trim()).split(/\s+/).filter(Boolean);
+  const brand = get('brand').value;
+  const category = get('category').value;
+  const filtered = indexed.filter(p => (!brand || p.brand === brand)
+    && (!category || p.categories.includes(category))
+    && query.every(word => p.searchable.includes(word)));
+  const sort = get('sort').value;
+  if (sort) filtered.sort((a,b) => sort === 'az'
+    ? a.title.localeCompare(b.title, 'es')
+    : b.title.localeCompare(a.title, 'es'));
+  const grid = node('div', '', 'grid');
+  for (const product of filtered) grid.append(card(product));
+  get('catalog').replaceChildren(grid);
+  get('results').textContent = filtered.length
+    ? filtered.length.toLocaleString('es-PY') + (filtered.length === 1 ? ' producto' : ' productos')
+    : 'No encontramos productos con esos filtros.';
+  for (const button of get('quick').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.category === category));
+  }
+}
+
+function message() {
+  return ['Hola AUDI, quisiera cotizar estos productos:', '',
+    ...Array.from(order, ([id, quantity]) => {
+      const {brand, code, title, priceARS} = byId.get(id);
+      return quantity + ' × ' + brand + ' · ' + code + ' · ' + title + (Number.isFinite(priceARS) ? ' · ' + formatARS(priceARS) + ' c/u' : '');
+    }), '', '¿Me confirmás precios y disponibilidad? Gracias.'].join('\n');
+}
+
+function change(id, amount, focusAction) {
+  const quantity = Math.max(0, Math.min(999, (order.get(id) || 0) + amount));
+  if (quantity) order.set(id, quantity);
+  else order.delete(id);
+  updateCart(id, focusAction);
+}
+
+function updateCart(focusId, focusAction) {
+  const units = Array.from(order.values()).reduce((total, quantity) => total + quantity, 0);
+  get('count').textContent = units;
+  get('items').replaceChildren();
+  get('feedback').textContent = '';
+  let nextFocus;
+  for (const [id, quantity] of order) {
+    const {title, code, brand, priceARS} = byId.get(id);
+    const row = node('div', '', 'row item');
+    const name = node('div');
+    name.append(node('strong', title), node('div', brand + ' · ' + code, 'meta'));
+    if (Number.isFinite(priceARS)) name.append(node('div', formatARS(priceARS) + ' c/u · Subtotal: ' + formatARS(priceARS * quantity), 'meta'));
+    const controls = node('div', '', 'qty');
+    const minus = node('button', '−');
+    const plus = node('button', '+');
+    minus.setAttribute('aria-label', 'Quitar una unidad de ' + title);
+    plus.setAttribute('aria-label', 'Añadir una unidad de ' + title);
+    minus.onclick = () => change(id, -1, 'minus');
+    plus.onclick = () => change(id, 1, 'plus');
+    if (id === focusId) nextFocus = focusAction === 'minus' ? minus : plus;
+    controls.append(minus, node('span', String(quantity)), plus);
+    row.append(name, controls);
+    get('items').append(row);
+  }
+  if (!units) get('items').append(node('p', 'Tu carrito está vacío.'));
+  get('total').textContent = units ? units + (units === 1 ? ' unidad' : ' unidades') : '';
+  const url = 'https://wa.me/595975300600?text=' + encodeURIComponent(message());
+  const send = get('send');
+  send.hidden = !units || url.length > 7500;
+  send.href = url;
+  get('copy').hidden = !units;
+  if (units && send.hidden) get('feedback').textContent = 'El pedido es largo. Copialo para pegarlo en WhatsApp.';
+  if (focusAction) (nextFocus || get('items').querySelector('button') || get('close')).focus();
+}
+
+get('search').oninput = render;
+get('category').onchange = render;
+get('sort').onchange = render;
+get('brand').onchange = () => { updateCategories(); render(); };
+get('clear').onclick = () => {
+  get('search').value = '';
+  get('brand').value = '';
+  get('category').value = '';
+  get('sort').value = '';
+  updateCategories();
+  render();
+};
+for (const button of get('quick').querySelectorAll('button')) {
+  button.onclick = () => {
+    get('brand').value = '';
+    updateCategories();
+    get('category').value = button.dataset.category;
+    render();
+  };
+}
+get('open').onclick = () => get('cart').showModal();
+get('close').onclick = () => get('cart').close();
+get('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(message());
+    get('feedback').textContent = 'Pedido copiado.';
+  } catch {
+    get('feedback').textContent = 'El navegador no permitió copiar el pedido.';
+  }
+};
+updateCategories();
+render();
+updateCart();
+
+</script>
+</body></html>
