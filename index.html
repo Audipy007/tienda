@@ -1,13 +1,156 @@
 <!doctype html>
-<html lang="es-PY">
-<head>
+<html lang="es-PY"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogos AUDI</title>
-<link rel="canonical" href="https://audipy007.github.io/tienda/megastar.html">
-<meta http-equiv="refresh" content="0; url=megastar.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audi Electrónica | Catálogo</title>
+<link rel="stylesheet" href="catalogo-audi/styles.css?v=6"><script>
+(function(){
+  const id='G-NNR0D0EVJ9';
+  let active=false;
+  function start(){
+    if(active)return;
+    active=true;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    gtag('js',new Date());
+    gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false});
+    gtag('event','page_view',{page_location:location.origin+location.pathname,page_title:document.title});
+    const script=document.createElement('script');script.async=true;
+    script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+    document.head.append(script);
+  }
+  function event(name,params){if(active)window.gtag('event',name,params);}
+  document.addEventListener('DOMContentLoaded',function(){
+    let choice;try{choice=localStorage.getItem('audi_analytics_choice');}catch(e){}
+    const panel=document.createElement('aside');
+    panel.style.cssText='position:fixed;bottom:85px;left:12px;right:12px;max-width:430px;padding:14px;background:#fff;color:#172233;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 4px 20px #0003;z-index:10000;font-size:14px';
+    panel.setAttribute('aria-label','Preferencias de estadísticas');
+    panel.innerHTML='<p style="margin:0 0 10px">Usamos estadísticas opcionales de Google Analytics para mejorar el catálogo. No son necesarias para comprar.</p><button type="button" data-choice="yes">Aceptar estadísticas</button> <button type="button" data-choice="no">Rechazar</button>';
+    function choose(value){try{localStorage.setItem('audi_analytics_choice',value);}catch(e){}panel.remove();if(value==='yes'){window['ga-disable-'+id]=false;start();}else{active=false;window['ga-disable-'+id]=true;}}
+    panel.addEventListener('click',function(e){const b=e.target.closest('[data-choice]');if(b)choose(b.dataset.choice);});
+    if(choice==='yes')start();else if(choice!=='no')document.body.append(panel);
+    const prefs=document.createElement('button');prefs.type='button';prefs.textContent='Preferencias de estadísticas';prefs.style.cssText='font-size:12px;margin:8px 0 80px';prefs.onclick=()=>document.body.append(panel);document.querySelector('footer').append(prefs);
+    let timer,last='';
+    document.getElementById('search').addEventListener('input',function(){
+      clearTimeout(timer);timer=setTimeout(function(){
+        const q=document.getElementById('search').value.trim();
+        if(!q||q===last||q.length>80||/@|https?:|\\d{7,}/i.test(q))return;
+        const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+        const words=norm(q).split(/\\s+/);
+        const articles=[...document.querySelectorAll('#catalog article.product')];
+        if(!articles.some(a=>words.every(w=>norm(a.textContent).includes(w))))return;
+        last=q;event('search',{search_term:q});
+      },1000);
+    });
+    document.addEventListener('click',function(e){
+      const a=e.target.closest('a');
+      if(a&&a.href.startsWith('https://wa.me/'))event('whatsapp_click',{contact_source:a.id==='send'?'cart':a.closest('header')?'header':a.closest('main')?'shipping_payment':'floating'});
+      const b=e.target.closest('#catalog article.product button');
+      if(b){const p=b.closest('article');event('add_to_cart',{items:[{item_id:p.querySelector('.meta')?.textContent,item_name:p.querySelector('h3')?.textContent,item_brand:p.querySelector('.product-brand')?.textContent,quantity:1}]});}
+    },true);
+    document.getElementById('brand').addEventListener('change',e=>event('catalog_filter',{filter_type:'brand',filter_value:e.target.value||'all'}));
+    document.getElementById('category').addEventListener('change',e=>event('catalog_filter',{filter_type:'category',filter_value:e.target.value||'all'}));
+    document.getElementById('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)event('catalog_filter',{filter_type:'category',filter_value:b.dataset.category||'all'});});
+  });
+})();
+</script>
+<style>
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+}
+.quote-guide {
+  padding: 1rem 1.2rem;
+  border-radius: .8rem;
+  background: #124c3b;
+  color: #fff;
+}
+.quote-guide h2 { margin: 0; font-size: 1.2rem; }
+.quote-guide ol {
+  display: grid;
+  gap: .45rem;
+  margin: .65rem 0;
+  padding-inline-start: 1.45rem;
+  font-size: .95rem;
+}
+.quote-guide li::marker { color: #a7f3d0; font-weight: 800; }
+.hero .quote-guide p { margin: 0; color: #d1fae5; font-size: .88rem; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+}
+</style>
 </head>
 <body>
-<main><h1>Catálogos AUDI</h1><p><a href="megastar.html">Abrir el catálogo actualizado</a></p></main>
-</body>
-</html>
+<a href="https://wa.me/595975300600?text=Hola%20Audi,%20quiero%20consultar%20por%20un%20producto"
+target="_blank"
+rel="noopener noreferrer"
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px 22px;
+border-radius:50px;
+font-size:16px;
+font-weight:bold;
+text-decoration:none;
+box-shadow:0 4px 15px rgba(0,0,0,0.3);
+z-index:9999;
+">
+💬 Chatear con Audi
+</a>
+<header class="site-header"><div class="wrap header-inner">
+<div class="identity"><img class="brand-logo" src="catalogo-audi/logo-audi.webp" width="78" height="56" alt=""><div><strong>Audi Electrónica</strong><span>Tu vendedor de confianza</span><a href="https://wa.me/595975300600" target="_blank" rel="noopener noreferrer" style="display:block;color:#86efac;font-size:0.9rem;font-weight:600;text-decoration:none;margin-top:4px" aria-label="Envía un mensaje a Audi por WhatsApp">WhatsApp: +595 975 300 600</a></div></div>
+<label class="search"><input type="search" id="search" aria-label="Buscar producto" placeholder="Buscar por producto, marca o código"></label>
+<button type="button" id="open">Carrito <span id="count">0</span></button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <div><h1>Catálogo de productos</h1><p>Elegí tus productos y pedí una cotización por WhatsApp.</p></div>
+  <aside class="quote-guide" aria-labelledby="quote-guide-title">
+    <h2 id="quote-guide-title">Pedí tu cotización en 3 pasos</h2>
+    <ol>
+      <li>Elegí los productos que te interesan.</li>
+      <li>Tocá <strong>Agregar al carrito</strong> en cada producto.</li>
+      <li>Abrí el <strong>Carrito</strong> arriba a la derecha y tocá <strong>Enviar pedido por WhatsApp</strong>.</li>
+    </ol>
+    <p>Tu pedido se carga en WhatsApp. Envialo y Audi te responde con los precios.</p>
+  </aside>
+</section>
+<section aria-label="Envíos y medios de pago" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:0 0 18px;padding:12px;border:1px solid #cbd5e1;border-radius:12px;background:#f1f5f9;color:#172233">
+<div style="padding:6px 10px"><strong style="display:block;margin-bottom:5px">🚚 Envíos y encomiendas</strong><div>🇵🇾 Envíos a todo Paraguay</div><div>🇦🇷 Encomiendas a Argentina</div></div>
+<div style="padding:6px 10px"><strong style="display:block;margin-bottom:5px">💳 Medios de pago</strong><div>Mercado Pago · Dólar digital</div><div>Efectivo: dólares, reales y guaraníes</div><div>Transferencias bancarias</div><a href="https://wa.me/595975300600?text=Hola%20Audi%2C%20quiero%20consultar%20sobre%20env%C3%ADos%20y%20medios%20de%20pago" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:5px;color:#166534;font-weight:600">Consultar por WhatsApp</a></div>
+</section>
+
+<nav id="quick" class="quick" aria-label="Categorías principales"><button type="button" data-category="">Todo</button><button type="button" data-category="Celulares">Celular</button><button type="button" data-category="Tablets">Tablet</button><button type="button" data-category="Electrodomésticos, TV y relojes">Electrodomésticos y TV</button><button type="button" data-category="Informática">Informática</button><button type="button" data-category="Accesorios">Accesorios</button><button type="button" data-category="Igloo">Igloo</button><button type="button" data-category="Oficina y punto de venta">Oficina y punto de venta</button><button type="button" data-category="Forever" style="background:#166534;color:white;font-weight:700">Forever</button></nav>
+<div id="shop" class="shop">
+<aside class="sidebar" aria-labelledby="filters"><h2 id="filters">Filtrar productos</h2>
+<label>Categoría<select id="category"><option value="">Todas las categorías</option></select></label>
+<label>Marca<select id="brand"><option value="">Todas las marcas</option></select></label>
+<button id="clear" class="clear" type="button">Limpiar filtros</button>
+</aside>
+<section aria-label="Productos"><div class="toolbar"><p id="results" role="status"></p><select id="sort" aria-label="Ordenar productos"><option value="">Orden del catálogo</option><option value="az">Nombre de A a Z</option><option value="za">Nombre de Z a A</option></select></div>
+<div id="catalog"></div>
+</section></div>
+</main>
+<footer class="wrap"><span>Audi Electrónica · Encarnación, Paraguay</span><span>WhatsApp +595 975 300 600</span></footer>
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="row"><h2 id="cart-title">Tu pedido</h2><button type="button" id="close">Cerrar</button></div>
+  <div id="items"></div>
+  <p id="total"></p>
+  <a class="send" id="send" target="_blank" rel="noopener" hidden>Enviar pedido por WhatsApp</a>
+  <button type="button" id="copy" hidden>Copiar pedido</button>
+  <p id="feedback" role="status"></p>
+</dialog>
+<script defer src="catalogo-audi/products.js"></script>
+<script defer src="catalogo-audi/productos-audi.js"></script>
+<script defer src="catalogo-audi/productos-mayorista.js"></script>
+<script defer src="catalogo-audi/productos-lote2.js"></script>
+<script defer src="catalogo-audi/productos-lote3.js?v=2"></script>
+<script defer src="catalogo-audi/productos-forever.js?v=1"></script>
+<script defer src="catalogo-audi/catalog.js?v=8"></script>
+
+</body></html>
