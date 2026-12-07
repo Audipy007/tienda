@@ -45,6 +45,11 @@ function updateCategories() {
 
 const formatPYG = price => 'Gs. ' + String(price).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
+// Cotizaciones manuales de Forever: guaraníes por unidad de moneda.
+const foreverFX = { USD: 6250, ARS: 3.4 };
+const isForever = p => p.brand === 'Forever' && Number.isFinite(p.pricePYG);
+const formatUSD = p => 'US$ ' + (p / foreverFX.USD).toLocaleString('es-PY', {minimumFractionDigits:2, maximumFractionDigits:2});
+const formatARS = p => 'AR$ ' + Math.round(p / foreverFX.ARS).toLocaleString('es-AR');
 function card(product) {
   const article = node('article', '', 'product');
   if (product.photo) {
@@ -81,6 +86,12 @@ function card(product) {
     const price = node('strong', formatPYG(product.pricePYG), 'forever-price');
     price.style.cssText = 'color:#166534;font-size:1.15rem;display:block;margin:.4rem 0';
     article.append(price);
+    if (isForever(product)) {
+      const converted = node('div', '', 'forever-converted');
+      converted.style.cssText = 'font-size:.95rem;color:#334155;line-height:1.5;margin:0 0 .55rem';
+      converted.append(node('div', '🇦🇷 ' + formatARS(product.pricePYG)), node('div', '🇺🇸 ' + formatUSD(product.pricePYG)));
+      article.append(converted);
+    }
   }
   article.append(button);
   return article;
@@ -135,6 +146,7 @@ function updateCart(focusId, focusAction) {
     const name = node('div');
     name.append(node('strong', title), node('div', brand + ' · ' + code, 'meta'));
     if (Number.isFinite(pricePYG)) name.append(node('div', formatPYG(pricePYG) + ' c/u · Subtotal: ' + formatPYG(pricePYG * quantity), 'meta'));
+    if (isForever(byId.get(id))) name.append(node('div', formatARS(pricePYG) + ' · ' + formatUSD(pricePYG) + ' c/u', 'meta'));
     const controls = node('div', '', 'qty');
     const minus = node('button', '−');
     const plus = node('button', '+');
