@@ -1,3 +1,271 @@
+// Aires Audi Electrónica: precios de venta en USD, actualización 2026-12-15.
+const audiAirIllustration = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220"><rect width="360" height="220" fill="#f8fafc"/><rect x="36" y="56" width="288" height="87" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="2"/><path d="M48 122h264v10H48z" fill="#cbd5e1"/><path d="M65 157v14m36-14v23m36-23v14m36-14v23m36-23v14m36-14v23m36-23v14" stroke="#80b9dd" stroke-width="3" stroke-linecap="round"/><text x="180" y="202" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Foto pendiente</text></svg>');
+const audiAirProducts = [
+  {
+    "id": "audi-aires|AE-AIR-004",
+    "code": "AE-AIR-004",
+    "brand": "Vivion",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Vivion 18.000 BTU · R410A · Wi-Fi",
+    "priceUSD": 410,
+    "photoReference": true,
+    "photo": "catalogo-audi/fotos-mayorista/may-0.webp",
+    "photoTile": 8
+  },
+  {
+    "id": "audi-aires|AE-AIR-002",
+    "code": "AE-AIR-002",
+    "brand": "Audisat",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Audisat 18.000 BTU · R410",
+    "priceUSD": 415,
+    "photoReference": true,
+    "photo": "https://www.no.com.py/web/image/product.template/39687/image_1920"
+  },
+  {
+    "id": "audi-aires|AE-AIR-011",
+    "code": "AE-AIR-011",
+    "brand": "MaryLand",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado MaryLand 18.000 BTU · MR-AC18000IN · Inverter · R32",
+    "priceUSD": 440,
+    "photoReference": true,
+    "photo": "catalogo-audi/fotos-mayorista/may-0.webp",
+    "photoTile": 1
+  },
+  {
+    "id": "audi-aires|AE-AIR-001",
+    "code": "AE-AIR-001",
+    "brand": "Atma",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Atma 18.000 BTU · R410",
+    "priceUSD": 450,
+    "photoReference": true,
+    "photo": "https://media.falabella.com/falabellaCL/140805147_01/w%3D800%2Ch%3D800%2Cfit%3Dpad"
+  },
+  {
+    "id": "audi-aires|AE-AIR-003",
+    "code": "AE-AIR-003",
+    "brand": "Noblex",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Noblex 18.000 BTU · R410",
+    "priceUSD": 450,
+    "photoReference": true,
+    "photo": "https://img.tcheloco.com.py/86039-large_default/aire-acondicionado-noblex-24000btu-220v50hz-con-kit-cf.jpg"
+  },
+  {
+    "id": "audi-aires|AE-AIR-010",
+    "code": "AE-AIR-010",
+    "brand": "Midas",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Midas 18.000 BTU · Eco Smart · R410",
+    "priceUSD": 490,
+    "photoReference": true,
+    "photo": "https://casainteriores.com.py/assets/images/products/conversions/bg-5eac2351a8e09ece6f641f55870e8924.png"
+  },
+  {
+    "id": "audi-aires|AE-AIR-008",
+    "code": "AE-AIR-008",
+    "brand": "Samsung",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Samsung 18.000 BTU · AR40F18C0AMX · Inverter · R32",
+    "priceUSD": 530,
+    "photoReference": true,
+    "photo": "https://samsungar.vtexassets.com/arquivos/ids/212359/AR40F18C0AM-ZS_002_Front-Open_White.png?v=638936320786630000"
+  },
+  {
+    "id": "audi-aires|AE-AIR-006",
+    "code": "AE-AIR-006",
+    "brand": "Tokio",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Tokyo 18.000 BTU · AATOCAUF24-18CHRDI1 · Inverter",
+    "priceUSD": 550,
+    "photoReference": true,
+    "photo": "catalogo-audi/fotos-mayorista/may-0.webp",
+    "photoTile": 4
+  },
+  {
+    "id": "audi-aires|AE-AIR-007",
+    "code": "AE-AIR-007",
+    "brand": "TCL",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado TCL 18.000 BTU · Inverter · R410",
+    "priceUSD": 550,
+    "photoReference": true,
+    "photo": "https://www.centralshop.com.py/_next/image?q=75&url=https%3A%2F%2Fcsdigitalizacion.nyc3.cdn.digitaloceanspaces.com%2Fecommerce%2Fstore%2F30623%2F9624996493%2F1000.png&w=2048"
+  },
+  {
+    "id": "audi-aires|AE-AIR-005",
+    "code": "AE-AIR-005",
+    "brand": "York",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado York 18.000 BTU · YHKE18YVCAFEO-X · Inverter · R410",
+    "priceUSD": 580,
+    "photoReference": true
+  },
+  {
+    "id": "audi-aires|AE-AIR-012",
+    "code": "AE-AIR-012",
+    "brand": "LG",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado LG 18.000 BTU · S4UW18KL31A · Inverter · R410A · Wi-Fi",
+    "priceUSD": 600,
+    "photoReference": true,
+    "photo": "https://www.befresh.com.ar/media/2022/02/S4-W24K231E_14-510x510.png.webp"
+  },
+  {
+    "id": "audi-aires|AE-AIR-013",
+    "code": "AE-AIR-013",
+    "brand": "Goodweather",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Goodweather 18.000 BTU · R410",
+    "priceUSD": 600,
+    "photoReference": true,
+    "photo": "https://media-production-bucket.us-southeast-1.linodeobjects.com/com/media/fotos/modelos/ar_condicionado_goodweather_split_18000btu_220v50hz_80896_550x550.jpg"
+  },
+  {
+    "id": "audi-aires|AE-AIR-009",
+    "code": "AE-AIR-009",
+    "brand": "Samsung",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Samsung 18.000 BTU · AR18BSEAMWKX · Inverter · WindFree",
+    "priceUSD": 630,
+    "photoReference": true,
+    "photo": "https://media.falabella.com/falabellaCO/67450161_1/w%3D1200%2Ch%3D1200%2Cfit%3Dcover"
+  },
+  {
+    "id": "audi-aires|AE-AIR-014",
+    "code": "AE-AIR-014",
+    "brand": "Goodweather",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Goodweather 18.000 BTU · Inverter · R32",
+    "priceUSD": 665,
+    "photoReference": true,
+    "photo": "https://media-production-bucket.us-southeast-1.linodeobjects.com/com/media/fotos/modelos/ar_condicionado_goodweather_split_18000btu_220v50hz_80896_550x550.jpg"
+  },
+  {
+    "id": "audi-aires|AE-AIR-021",
+    "code": "AE-AIR-021",
+    "brand": "Noblex",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Noblex 24.000 BTU · R410",
+    "priceUSD": 550,
+    "photoReference": true,
+    "photo": "https://img.tcheloco.com.py/86039-large_default/aire-acondicionado-noblex-24000btu-220v50hz-con-kit-cf.jpg"
+  },
+  {
+    "id": "audi-aires|AE-AIR-015",
+    "code": "AE-AIR-015",
+    "brand": "Atma",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Atma 24.000 BTU · R410",
+    "priceUSD": 560,
+    "photoReference": true,
+    "photo": "https://media.falabella.com/falabellaCL/140805147_01/w%3D800%2Ch%3D800%2Cfit%3Dpad"
+  },
+  {
+    "id": "audi-aires|AE-AIR-020",
+    "code": "AE-AIR-020",
+    "brand": "MaryLand",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado MaryLand 24.000 BTU · MR-AC24000IN · Inverter · R32",
+    "priceUSD": 595,
+    "photoReference": true,
+    "photo": "catalogo-audi/fotos-mayorista/may-0.webp",
+    "photoTile": 1
+  },
+  {
+    "id": "audi-aires|AE-AIR-025",
+    "code": "AE-AIR-025",
+    "brand": "Xion",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Xion 24.000 BTU · Inverter · R410A",
+    "priceUSD": 605,
+    "photoReference": true,
+    "photo": "https://f.fcdn.app/imgs/282a43/tienda.soysantander.com.uy/comp/7c0f/original/catalogo/AIXITUINV_XI-AAS24INVWIFI-2_1/1500-1500/aire-acondicionado-xion-24000-btu-con-wifi-inverter.jpg"
+  },
+  {
+    "id": "audi-aires|AE-AIR-022",
+    "code": "AE-AIR-022",
+    "brand": "Samsung",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Samsung 24.000 BTU · AR40F24C0AMX · Inverter · R32",
+    "priceUSD": 650,
+    "photoReference": true,
+    "photo": "https://samsungar.vtexassets.com/arquivos/ids/212359/AR40F18C0AM-ZS_002_Front-Open_White.png?v=638936320786630000"
+  },
+  {
+    "id": "audi-aires|AE-AIR-024",
+    "code": "AE-AIR-024",
+    "brand": "VCP",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado VCP 24.000 BTU · R410",
+    "priceUSD": 650,
+    "photoReference": true,
+    "photo": "https://f.fcdn.app/imgs/df4c12/www.luminotecnia.com.py/lminpy/da22/original/catalogo/VCC001021_VCC001021_0/2000-2000/split-de-pared-24-000btu-h-f-c-r410a-c-kit-serie-xa91-2-split-de-pared-24-000btu-h-f-c-r410a-c-kit-serie-xa91-2.jpg"
+  },
+  {
+    "id": "audi-aires|AE-AIR-016",
+    "code": "AE-AIR-016",
+    "brand": "Carrier",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Carrier 24.000 BTU · R410",
+    "priceUSD": 680,
+    "photoReference": true
+  },
+  {
+    "id": "audi-aires|AE-AIR-023",
+    "code": "AE-AIR-023",
+    "brand": "TCL",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado TCL 24.000 BTU · Inverter · R410",
+    "priceUSD": 680,
+    "photoReference": true,
+    "photo": "https://www.centralshop.com.py/_next/image?q=75&url=https%3A%2F%2Fcsdigitalizacion.nyc3.cdn.digitaloceanspaces.com%2Fecommerce%2Fstore%2F30623%2F9624996493%2F1000.png&w=2048"
+  },
+  {
+    "id": "audi-aires|AE-AIR-019",
+    "code": "AE-AIR-019",
+    "brand": "LG",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado LG 24.000 BTU · S4UW24K231E · Inverter · R410A · Wi-Fi",
+    "priceUSD": 740,
+    "photoReference": true,
+    "photo": "https://www.befresh.com.ar/media/2022/02/S4-W24K231E_14-510x510.png.webp"
+  },
+  {
+    "id": "audi-aires|AE-AIR-018",
+    "code": "AE-AIR-018",
+    "brand": "Goodweather",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Goodweather 24.000 BTU · R410",
+    "priceUSD": 780,
+    "photoReference": true,
+    "photo": "https://media-production-bucket.us-southeast-1.linodeobjects.com/com/media/fotos/modelos/ar_condicionado_goodweather_split_18000btu_220v50hz_80896_550x550.jpg"
+  },
+  {
+    "id": "audi-aires|AE-AIR-017",
+    "code": "AE-AIR-017",
+    "brand": "Goodweather",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado Goodweather 24.000 BTU · Inverter · R32",
+    "priceUSD": 870,
+    "photoReference": true,
+    "photo": "https://media-production-bucket.us-southeast-1.linodeobjects.com/com/media/fotos/modelos/ar_condicionado_goodweather_split_18000btu_220v50hz_80896_550x550.jpg"
+  },
+  {
+    "id": "audi-aires|AE-AIR-026",
+    "code": "AE-AIR-026",
+    "brand": "TCL",
+    "category": "Aire acondicionado",
+    "title": "Aire acondicionado TCL 36.000 BTU · De pared · R410",
+    "priceUSD": 1170,
+    "photoReference": true,
+    "photo": "https://www.centralshop.com.py/_next/image?q=75&url=https%3A%2F%2Fcsdigitalizacion.nyc3.cdn.digitaloceanspaces.com%2Fecommerce%2Fstore%2F30623%2F9624996493%2F1000.png&w=2048"
+  }
+];
+for (const p of audiAirProducts) if (!p.photo) p.photo = audiAirIllustration;
+products.unshift(...audiAirProducts);
 const get = id => document.getElementById(id);
 const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 const retiredProductIds = new Set([
@@ -85,6 +353,7 @@ const formatPYG = price => 'Gs. ' + String(price).replace(/\B(?=(\d{3})+(?!\d))/
 
 // Cotizaciones manuales de Forever: guaraníes por unidad de moneda.
 const foreverFX = { USD: 6250, ARS: 3.4 };
+const formatAirUSD = price => 'US$ ' + price.toLocaleString('en-US', {maximumFractionDigits:2});
 const isForever = p => p.brand === 'Forever' && Number.isFinite(p.pricePYG);
 const formatUSD = p => 'US$ ' + (p / foreverFX.USD).toLocaleString('es-PY', {minimumFractionDigits:2, maximumFractionDigits:2});
 const formatARS = p => 'AR$ ' + Math.round(p / foreverFX.ARS).toLocaleString('es-AR');
@@ -96,6 +365,7 @@ function card(product) {
     image.alt = '';
     image.loading = 'lazy';
     image.decoding = 'async';
+    if (product.photoReference) { image.alt = 'Imagen referencial de ' + product.brand; image.onerror = () => { image.onerror = null; image.src = audiAirIllustration; }; }
     if (Number.isInteger(product.photoTile)) {
       const frame = node('div', '', 'product-photo-tile');
       image.style.left = (-100 * (product.photoTile % 8)) + '%';
@@ -106,6 +376,7 @@ function card(product) {
       article.append(image);
     }
   }
+  if (product.photoReference) article.append(node('small', product.photo === audiAirIllustration ? 'Foto pendiente' : 'Imagen referencial', 'meta'));
   const button = node('button', 'Agregar al carrito');
   button.setAttribute('aria-label', 'Agregar al carrito: ' + product.title + ' ' + product.code);
   let timer;
@@ -120,6 +391,11 @@ function card(product) {
     }, 900);
   };
   article.append(node('span', product.brand, 'product-brand'), node('h3', product.title), node('p', product.code, 'meta'));
+  if (Number.isFinite(product.priceUSD)) {
+    const price = node('strong', formatAirUSD(product.priceUSD));
+    price.style.cssText = 'color:#166534;font-size:1.15rem;display:block;margin:.4rem 0';
+    article.append(price);
+  }
   if (Number.isFinite(product.pricePYG)) {
     const price = node('strong', formatPYG(product.pricePYG), 'forever-price');
     price.style.cssText = 'color:#166534;font-size:1.15rem;display:block;margin:.4rem 0';
@@ -231,8 +507,8 @@ function render() {
 function message() {
   return ['Hola AUDI, quisiera cotizar estos productos:', '',
     ...Array.from(order, ([id, quantity]) => {
-      const {brand, code, title, pricePYG} = byId.get(id);
-      return quantity + ' × ' + brand + ' · ' + code + ' · ' + title + (Number.isFinite(pricePYG) ? ' · ' + formatPYG(pricePYG) + ' c/u' : '');
+      const {brand, code, title, pricePYG, priceUSD} = byId.get(id);
+      return quantity + ' × ' + brand + ' · ' + code + ' · ' + title + (Number.isFinite(pricePYG) ? ' · ' + formatPYG(pricePYG) + ' c/u' : Number.isFinite(priceUSD) ? ' · ' + formatAirUSD(priceUSD) + ' c/u' : '');
     }), '', '¿Me confirmás precios y disponibilidad? Gracias.'].join('\n');
 }
 
@@ -250,10 +526,11 @@ function updateCart(focusId, focusAction) {
   get('feedback').textContent = '';
   let nextFocus;
   for (const [id, quantity] of order) {
-    const {title, code, brand, pricePYG} = byId.get(id);
+    const {title, code, brand, pricePYG, priceUSD} = byId.get(id);
     const row = node('div', '', 'row item');
     const name = node('div');
     name.append(node('strong', title), node('div', brand + ' · ' + code, 'meta'));
+    if (Number.isFinite(priceUSD)) name.append(node('div', formatAirUSD(priceUSD) + ' c/u · Subtotal: ' + formatAirUSD(priceUSD * quantity), 'meta'));
     if (Number.isFinite(pricePYG)) name.append(node('div', formatPYG(pricePYG) + ' c/u · Subtotal: ' + formatPYG(pricePYG * quantity), 'meta'));
     if (isForever(byId.get(id))) name.append(node('div', formatARS(pricePYG) + ' · ' + formatUSD(pricePYG) + ' c/u', 'meta'));
     const controls = node('div', '', 'qty');
