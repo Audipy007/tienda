@@ -13,7 +13,10 @@ const retiredProductIds = new Set([
 ]);
 const indexed = products.filter(product => !retiredProductIds.has(product.id)).map(product => ({
   ...product,
-  categories: [product.category, ...(product.otherCategories || [])],
+  categories: [...new Set([product.category, ...(product.otherCategories || []),
+    ...([product.category, ...(product.otherCategories || [])].includes('Electrodomesticos') ? ['Electrodomésticos'] : []),
+    ...([product.category, ...(product.otherCategories || [])].includes('Smartwacht') ? ['Smartwatch'] : [])
+  ])],
   searchable: normalize([product.title, product.code, product.brand, product.category,
     ...(product.otherCategories || [])].join(' '))
 }));
@@ -22,6 +25,41 @@ const brandOrder = [...new Set(indexed.map(product => product.brand))].sort((a, 
   a === 'Megastar' ? -1 : b === 'Megastar' ? 1 : a.localeCompare(b, 'es')
 );
 const order = new Map();
+const PAGE_SIZE = 24;
+let page = 1;
+let browseAll = false;
+let showMoreCategories = false;
+const preferredCategories = ['Celulares','Notebooks','Tablets','Parlantes','Auriculares','Televisores','Electrodomésticos','Aire acondicionado','Informática','Accesorios','Smartwatch','Cámaras de seguridad','Drones','Gamer','Barbería','Forever','Igloo','Oficina y punto de venta'];
+const categoryIcons = {'Celulares':'📱','Notebooks':'💻','Tablets':'📲','Parlantes':'🔊','Auriculares':'🎧','Televisores':'📺','Electrodomésticos':'🏠','Aire acondicionado':'❄️','Informática':'🖥️','Accesorios':'🔌','Smartwatch':'⌚','Cámaras de seguridad':'📹','Drones':'🚁','Gamer':'🎮','Barbería':'✂️','Forever':'🌿','Igloo':'🧊','Oficina y punto de venta':'🖨️'};
+const categoryCounts = new Map();
+for (const product of indexed) for (const category of product.categories) categoryCounts.set(category, (categoryCounts.get(category) || 0) + 1);
+const categoryAliases = new Set(['Electrodomesticos','Smartwacht']);
+const allCategories = [...categoryCounts.keys()].filter(c => !categoryAliases.has(c)).sort((a,b) => a.localeCompare(b,'es'));
+const featuredCategories = preferredCategories.filter(c => categoryCounts.has(c));
+const remainingCategories = allCategories.filter(c => !featuredCategories.includes(c));
+const navigation = get('quick');
+const hero = document.querySelector('main .hero');
+const shipping = document.querySelector('main section[aria-label="Envíos y medios de pago"]');
+const shop = get('shop');
+if (hero && navigation.parentElement === hero.parentElement) hero.before(navigation);
+const categoryStyle = document.createElement('style');
+categoryStyle.textContent = `
+#quick.audi-category-menu{display:block;overflow:visible;margin:1rem 0;padding:0}
+.audi-category-heading{margin:0 0 .25rem;font-size:clamp(1.3rem,3vw,1.8rem);color:#143c32}
+.audi-category-intro{margin:0 0 .8rem;color:#506075;font-size:.95rem}
+.audi-category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:.6rem}
+#quick .audi-category-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;white-space:normal;text-align:center;min-height:93px;background:#fff;border:1px solid #c8ded6;color:#163c32;border-radius:.85rem;padding:.65rem .35rem;box-shadow:0 2px 6px #173c3210}
+#quick .audi-category-tile:hover{background:#e6f6ee;border-color:#176758}
+.audi-category-icon{font-size:1.5rem;line-height:1.2}.audi-category-count{font-size:.72rem;font-weight:500;color:#506075}
+.audi-category-actions,.audi-category-bar,.audi-pagination{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+#quick .audi-category-actions button,#quick .audi-category-bar button,.audi-pagination button{white-space:normal;background:#176758;color:white;border:1px solid #176758}
+.audi-category-bar strong{flex:1;min-width:110px;color:#143c32;font-size:1.05rem}
+.audi-pagination{justify-content:center;margin:1rem 0 4.5rem}.audi-pagination button:disabled{opacity:.45;cursor:default}
+@media(max-width:560px){.audi-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}#quick .audi-category-tile{min-height:84px;font-size:.85rem}.audi-category-bar{margin-top:0}}
+`;
+document.head.append(categoryStyle);
+navigation.classList.add('audi-category-menu');
+
 
 function node(tag, value, className) {
   const element = document.createElement(tag);
@@ -37,7 +75,7 @@ function updateCategories() {
   const select = get('category');
   const current = select.value;
   const brand = get('brand').value;
-  const categories = [...new Set(indexed.filter(p => !brand || p.brand === brand).flatMap(p => p.categories))];
+  const categories = [...new Set(indexed.filter(p => !brand || p.brand === brand).flatMap(p => p.categories))].filter(c => !categoryAliases.has(c));
   select.replaceChildren(new Option('Todas las categorías', ''));
   for (const value of categories.sort((a, b) => a.localeCompare(b, 'es'))) select.add(new Option(value, value));
   if (categories.includes(current)) select.value = current;
@@ -97,10 +135,69 @@ function card(product) {
   return article;
 }
 
+function resetFilters() {
+  get('search').value = '';
+  get('brand').value = '';
+  get('category').value = '';
+  get('sort').value = '';
+  browseAll = false;
+  showMoreCategories = false;
+  page = 1;
+  updateCategories();
+}
+function selectCategory(category, all = false) {
+  resetFilters();
+  get('category').value = category;
+  browseAll = all;
+  render();
+  if (shop && !shop.hidden) navigation.scrollIntoView({block:'start'});
+}
+function categoryButton(category) {
+  const button = node('button', '', 'audi-category-tile');
+  button.dataset.category = category;
+  button.append(node('span', categoryIcons[category] || '📦', 'audi-category-icon'),
+    node('span', category), node('span', categoryCounts.get(category).toLocaleString('es-PY') + ' productos', 'audi-category-count'));
+  button.onclick = () => selectCategory(category);
+  return button;
+}
+function renderNavigation(home, category, query, brand) {
+  navigation.replaceChildren();
+  if (home) {
+    navigation.append(node('h2','Comprá por categoría','audi-category-heading'),
+      node('p','Elegí un rubro para ver solo los productos que te interesan.','audi-category-intro'));
+    const grid = node('div','','audi-category-grid');
+    for (const name of [...featuredCategories, ...(showMoreCategories ? remainingCategories : [])]) grid.append(categoryButton(name));
+    navigation.append(grid);
+    const actions = node('div','','audi-category-actions');
+    if (remainingCategories.length) {
+      const more = node('button', showMoreCategories ? 'Mostrar menos categorías' : 'Más categorías (' + remainingCategories.length + ')');
+      more.setAttribute('aria-expanded',String(showMoreCategories));
+      more.onclick = () => {showMoreCategories = !showMoreCategories; renderNavigation(true,'',[],''); navigation.querySelector('.audi-category-actions button')?.focus();};
+      actions.append(more);
+    }
+    const all = node('button','Ver todos los productos');
+    all.dataset.category = '';
+    all.onclick = () => selectCategory('', true);
+    actions.append(all);
+    navigation.append(actions);
+  } else {
+    const bar = node('div','','audi-category-bar');
+    const back = node('button','← Categorías');
+    back.onclick = () => { resetFilters(); render(); navigation.scrollIntoView({block:'start'}); navigation.querySelector('button')?.focus(); };
+    bar.append(back,node('strong',category || (query.length ? 'Resultados de búsqueda' : brand || 'Todos los productos')));
+    navigation.append(bar);
+  }
+}
 function render() {
   const query = normalize(get('search').value.trim()).split(/\s+/).filter(Boolean);
   const brand = get('brand').value;
   const category = get('category').value;
+  const home = !browseAll && !query.length && !brand && !category;
+  renderNavigation(home, category, query, brand);
+  if (shop) shop.hidden = home;
+  if (hero) hero.hidden = !home;
+  if (shipping) shipping.hidden = !home;
+  if (home) { get('catalog').replaceChildren(); get('results').textContent = ''; return; }
   const filtered = indexed.filter(p => (!brand || p.brand === brand)
     && (!category || p.categories.includes(category))
     && query.every(word => p.searchable.includes(word)));
@@ -108,14 +205,26 @@ function render() {
   if (sort) filtered.sort((a,b) => sort === 'az'
     ? a.title.localeCompare(b.title, 'es')
     : b.title.localeCompare(a.title, 'es'));
+  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  page = Math.min(pages, Math.max(1,page));
+  const first = (page-1)*PAGE_SIZE;
   const grid = node('div', '', 'grid');
-  for (const product of filtered) grid.append(card(product));
-  get('catalog').replaceChildren(grid);
+  for (const product of filtered.slice(first, first+PAGE_SIZE)) grid.append(card(product));
+  const catalog = get('catalog');
+  catalog.replaceChildren(grid);
   get('results').textContent = filtered.length
-    ? filtered.length.toLocaleString('es-PY') + (filtered.length === 1 ? ' producto' : ' productos')
+    ? (first+1) + '–' + Math.min(first+PAGE_SIZE,filtered.length) + ' de ' + filtered.length.toLocaleString('es-PY') + ' productos'
     : 'No encontramos productos con esos filtros.';
-  for (const button of get('quick').querySelectorAll('button')) {
-    button.setAttribute('aria-pressed', String(button.dataset.category === category));
+  if (pages > 1) {
+    const controls = node('nav','','audi-pagination');
+    controls.setAttribute('aria-label','Páginas de productos');
+    const previous = node('button','← Anterior');
+    const next = node('button','Siguiente →');
+    previous.disabled = page === 1; next.disabled = page === pages;
+    const go = direction => {page += direction; render(); get('results').scrollIntoView({block:'start'});};
+    previous.onclick = () => go(-1); next.onclick = () => go(1);
+    controls.append(previous,node('span','Página '+page+' de '+pages),next);
+    catalog.append(controls);
   }
 }
 
@@ -170,26 +279,12 @@ function updateCart(focusId, focusAction) {
   if (focusAction) (nextFocus || get('items').querySelector('button') || get('close')).focus();
 }
 
-get('search').oninput = render;
-get('category').onchange = render;
-get('sort').onchange = render;
-get('brand').onchange = () => { updateCategories(); render(); };
-get('clear').onclick = () => {
-  get('search').value = '';
-  get('brand').value = '';
-  get('category').value = '';
-  get('sort').value = '';
-  updateCategories();
-  render();
-};
-for (const button of get('quick').querySelectorAll('button')) {
-  button.onclick = () => {
-    get('brand').value = '';
-    updateCategories();
-    get('category').value = button.dataset.category;
-    render();
-  };
-}
+const resetPageAndRender = () => { page = 1; render(); };
+get('search').oninput = resetPageAndRender;
+get('category').onchange = () => { browseAll = true; resetPageAndRender(); };
+get('sort').onchange = resetPageAndRender;
+get('brand').onchange = () => { updateCategories(); resetPageAndRender(); };
+get('clear').onclick = () => { resetFilters(); render(); navigation.scrollIntoView({block:'start'}); };
 get('open').onclick = () => get('cart').showModal();
 get('close').onclick = () => get('cart').close();
 get('copy').onclick = async () => {
