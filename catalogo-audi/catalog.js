@@ -41,7 +41,7 @@ const audiAirProducts = [
     "title": "Aire acondicionado Atma 18.000 BTU · R410",
     "priceUSD": 450,
     "photoReference": true,
-    "photo": "https://media.falabella.com/falabellaCL/140805147_01/w%3D800%2Ch%3D800%2Cfit%3Dpad"
+    "photo": "catalogo-audi/fotos-aires/ae-air-001.webp"
   },
   {
     "id": "audi-aires|AE-AIR-003",
@@ -92,7 +92,7 @@ const audiAirProducts = [
     "title": "Aire acondicionado TCL 18.000 BTU · Inverter · R410",
     "priceUSD": 550,
     "photoReference": true,
-    "photo": "https://www.centralshop.com.py/_next/image?q=75&url=https%3A%2F%2Fcsdigitalizacion.nyc3.cdn.digitaloceanspaces.com%2Fecommerce%2Fstore%2F30623%2F9624996493%2F1000.png&w=2048"
+    "photo": "catalogo-audi/fotos-aires/ae-air-007.webp"
   },
   {
     "id": "audi-aires|AE-AIR-005",
@@ -223,7 +223,7 @@ const audiAirProducts = [
     "title": "Aire acondicionado TCL 24.000 BTU · Inverter · R410",
     "priceUSD": 680,
     "photoReference": true,
-    "photo": "https://www.centralshop.com.py/_next/image?q=75&url=https%3A%2F%2Fcsdigitalizacion.nyc3.cdn.digitaloceanspaces.com%2Fecommerce%2Fstore%2F30623%2F9624996493%2F1000.png&w=2048"
+    "photo": "catalogo-audi/fotos-aires/ae-air-023.webp"
   },
   {
     "id": "audi-aires|AE-AIR-019",
@@ -263,7 +263,7 @@ const audiAirProducts = [
     "title": "Aire acondicionado TCL 36.000 BTU · De pared · R410",
     "priceUSD": 1170,
     "photoReference": true,
-    "photo": "https://www.centralshop.com.py/_next/image?q=75&url=https%3A%2F%2Fcsdigitalizacion.nyc3.cdn.digitaloceanspaces.com%2Fecommerce%2Fstore%2F30623%2F9624996493%2F1000.png&w=2048"
+    "photo": "catalogo-audi/fotos-aires/ae-air-026.webp"
   }
 ];
 for (const p of audiAirProducts) if (!p.photo) p.photo = audiAirIllustration;
