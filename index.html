@@ -46,7 +46,7 @@
       const a=e.target.closest('a');
       if(a&&a.href.startsWith('https://wa.me/'))event('whatsapp_click',{contact_source:a.id==='send'?'cart':a.closest('header')?'header':a.closest('main')?'shipping_payment':'floating'});
       const b=e.target.closest('#catalog article.product button');
-      if(b){const p=b.closest('article');event('add_to_cart',{items:[{item_id:p.querySelector('.meta')?.textContent,item_name:p.querySelector('h3')?.textContent,item_brand:p.querySelector('.product-brand')?.textContent,quantity:1}]});}
+      if(b){const p=b.closest('article');event('add_to_cart',{items:[{item_id:p.querySelector('p.meta')?.textContent.trim(),item_name:p.querySelector('h3')?.textContent,item_brand:p.querySelector('.product-brand')?.textContent,quantity:1}]});}
     },true);
     document.getElementById('brand').addEventListener('change',e=>event('catalog_filter',{filter_type:'brand',filter_value:e.target.value||'all'}));
     document.getElementById('category').addEventListener('change',e=>event('catalog_filter',{filter_type:'category',filter_value:e.target.value||'all'}));
