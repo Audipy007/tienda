@@ -8,8 +8,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado Vivion 18.000 BTU · R410A · Wi-Fi",
     "priceUSD": 410,
-    "photoReference": true,
-    "photo": "catalogo-audi/fotos-mayorista/may-0.webp",
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-004.webp",
     "photoTile": 8
   },
   {
@@ -20,7 +20,7 @@ const audiAirProducts = [
     "title": "Aire acondicionado Audisat 18.000 BTU · R410",
     "priceUSD": 415,
     "photoReference": true,
-    "photo": "https://www.no.com.py/web/image/product.template/39687/image_1920"
+    "photo": "catalogo-audi/fotos-aires/ae-air-002.webp"
   },
   {
     "id": "audi-aires|AE-AIR-011",
@@ -29,8 +29,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado MaryLand 18.000 BTU · MR-AC18000IN · Inverter · R32",
     "priceUSD": 440,
-    "photoReference": true,
-    "photo": "catalogo-audi/fotos-mayorista/may-0.webp",
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-011.webp",
     "photoTile": 1
   },
   {
@@ -51,7 +51,7 @@ const audiAirProducts = [
     "title": "Aire acondicionado Noblex 18.000 BTU · R410",
     "priceUSD": 450,
     "photoReference": true,
-    "photo": "https://img.tcheloco.com.py/86039-large_default/aire-acondicionado-noblex-24000btu-220v50hz-con-kit-cf.jpg"
+    "photo": "catalogo-audi/fotos-aires/ae-air-003.webp"
   },
   {
     "id": "audi-aires|AE-AIR-010",
@@ -60,8 +60,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado Midas 18.000 BTU · Eco Smart · R410",
     "priceUSD": 490,
-    "photoReference": true,
-    "photo": "https://casainteriores.com.py/assets/images/products/conversions/bg-5eac2351a8e09ece6f641f55870e8924.png"
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-010.webp"
   },
   {
     "id": "audi-aires|AE-AIR-008",
@@ -70,8 +70,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado Samsung 18.000 BTU · AR40F18C0AMX · Inverter · R32",
     "priceUSD": 530,
-    "photoReference": true,
-    "photo": "https://samsungar.vtexassets.com/arquivos/ids/212359/AR40F18C0AM-ZS_002_Front-Open_White.png?v=638936320786630000"
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-008.webp"
   },
   {
     "id": "audi-aires|AE-AIR-006",
@@ -81,7 +81,7 @@ const audiAirProducts = [
     "title": "Aire acondicionado Tokyo 18.000 BTU · AATOCAUF24-18CHRDI1 · Inverter",
     "priceUSD": 550,
     "photoReference": true,
-    "photo": "catalogo-audi/fotos-mayorista/may-0.webp",
+    "photo": "catalogo-audi/fotos-aires/ae-air-006.webp",
     "photoTile": 4
   },
   {
@@ -101,7 +101,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado York 18.000 BTU · YHKE18YVCAFEO-X · Inverter · R410",
     "priceUSD": 580,
-    "photoReference": true
+    "photoReference": true,
+    "photo": "catalogo-audi/fotos-aires/ae-air-005.webp"
   },
   {
     "id": "audi-aires|AE-AIR-012",
@@ -110,8 +111,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado LG 18.000 BTU · S4UW18KL31A · Inverter · R410A · Wi-Fi",
     "priceUSD": 600,
-    "photoReference": true,
-    "photo": "https://www.befresh.com.ar/media/2022/02/S4-W24K231E_14-510x510.png.webp"
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-012.webp"
   },
   {
     "id": "audi-aires|AE-AIR-013",
@@ -121,7 +122,7 @@ const audiAirProducts = [
     "title": "Aire acondicionado Goodweather 18.000 BTU · R410",
     "priceUSD": 600,
     "photoReference": true,
-    "photo": "https://media-production-bucket.us-southeast-1.linodeobjects.com/com/media/fotos/modelos/ar_condicionado_goodweather_split_18000btu_220v50hz_80896_550x550.jpg"
+    "photo": "catalogo-audi/fotos-aires/ae-air-013.webp"
   },
   {
     "id": "audi-aires|AE-AIR-009",
@@ -130,8 +131,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado Samsung 18.000 BTU · AR18BSEAMWKX · Inverter · WindFree",
     "priceUSD": 630,
-    "photoReference": true,
-    "photo": "https://media.falabella.com/falabellaCO/67450161_1/w%3D1200%2Ch%3D1200%2Cfit%3Dcover"
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-009.webp"
   },
   {
     "id": "audi-aires|AE-AIR-014",
@@ -140,8 +141,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado Goodweather 18.000 BTU · Inverter · R32",
     "priceUSD": 665,
-    "photoReference": true,
-    "photo": "https://media-production-bucket.us-southeast-1.linodeobjects.com/com/media/fotos/modelos/ar_condicionado_goodweather_split_18000btu_220v50hz_80896_550x550.jpg"
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-014.webp"
   },
   {
     "id": "audi-aires|AE-AIR-021",
@@ -151,7 +152,7 @@ const audiAirProducts = [
     "title": "Aire acondicionado Noblex 24.000 BTU · R410",
     "priceUSD": 550,
     "photoReference": true,
-    "photo": "https://img.tcheloco.com.py/86039-large_default/aire-acondicionado-noblex-24000btu-220v50hz-con-kit-cf.jpg"
+    "photo": "catalogo-audi/fotos-aires/ae-air-021.webp"
   },
   {
     "id": "audi-aires|AE-AIR-015",
@@ -160,8 +161,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado Atma 24.000 BTU · R410",
     "priceUSD": 560,
-    "photoReference": true,
-    "photo": "https://media.falabella.com/falabellaCL/140805147_01/w%3D800%2Ch%3D800%2Cfit%3Dpad"
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-015.webp"
   },
   {
     "id": "audi-aires|AE-AIR-020",
@@ -170,8 +171,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado MaryLand 24.000 BTU · MR-AC24000IN · Inverter · R32",
     "priceUSD": 595,
-    "photoReference": true,
-    "photo": "catalogo-audi/fotos-mayorista/may-0.webp",
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-020.webp",
     "photoTile": 1
   },
   {
@@ -181,8 +182,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado Xion 24.000 BTU · Inverter · R410A",
     "priceUSD": 605,
-    "photoReference": true,
-    "photo": "https://f.fcdn.app/imgs/282a43/tienda.soysantander.com.uy/comp/7c0f/original/catalogo/AIXITUINV_XI-AAS24INVWIFI-2_1/1500-1500/aire-acondicionado-xion-24000-btu-con-wifi-inverter.jpg"
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-025.webp"
   },
   {
     "id": "audi-aires|AE-AIR-022",
@@ -191,8 +192,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado Samsung 24.000 BTU · AR40F24C0AMX · Inverter · R32",
     "priceUSD": 650,
-    "photoReference": true,
-    "photo": "https://samsungar.vtexassets.com/arquivos/ids/212359/AR40F18C0AM-ZS_002_Front-Open_White.png?v=638936320786630000"
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-022.webp"
   },
   {
     "id": "audi-aires|AE-AIR-024",
@@ -201,8 +202,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado VCP 24.000 BTU · R410",
     "priceUSD": 650,
-    "photoReference": true,
-    "photo": "https://f.fcdn.app/imgs/df4c12/www.luminotecnia.com.py/lminpy/da22/original/catalogo/VCC001021_VCC001021_0/2000-2000/split-de-pared-24-000btu-h-f-c-r410a-c-kit-serie-xa91-2-split-de-pared-24-000btu-h-f-c-r410a-c-kit-serie-xa91-2.jpg"
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-024.webp"
   },
   {
     "id": "audi-aires|AE-AIR-016",
@@ -211,7 +212,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado Carrier 24.000 BTU · R410",
     "priceUSD": 680,
-    "photoReference": true
+    "photoReference": true,
+    "photo": "catalogo-audi/fotos-aires/ae-air-016.webp"
   },
   {
     "id": "audi-aires|AE-AIR-023",
@@ -230,8 +232,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado LG 24.000 BTU · S4UW24K231E · Inverter · R410A · Wi-Fi",
     "priceUSD": 740,
-    "photoReference": true,
-    "photo": "https://www.befresh.com.ar/media/2022/02/S4-W24K231E_14-510x510.png.webp"
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-019.webp"
   },
   {
     "id": "audi-aires|AE-AIR-018",
@@ -241,7 +243,7 @@ const audiAirProducts = [
     "title": "Aire acondicionado Goodweather 24.000 BTU · R410",
     "priceUSD": 780,
     "photoReference": true,
-    "photo": "https://media-production-bucket.us-southeast-1.linodeobjects.com/com/media/fotos/modelos/ar_condicionado_goodweather_split_18000btu_220v50hz_80896_550x550.jpg"
+    "photo": "catalogo-audi/fotos-aires/ae-air-018.webp"
   },
   {
     "id": "audi-aires|AE-AIR-017",
@@ -250,8 +252,8 @@ const audiAirProducts = [
     "category": "Aire acondicionado",
     "title": "Aire acondicionado Goodweather 24.000 BTU · Inverter · R32",
     "priceUSD": 870,
-    "photoReference": true,
-    "photo": "https://media-production-bucket.us-southeast-1.linodeobjects.com/com/media/fotos/modelos/ar_condicionado_goodweather_split_18000btu_220v50hz_80896_550x550.jpg"
+    "photoReference": false,
+    "photo": "catalogo-audi/fotos-aires/ae-air-017.webp"
   },
   {
     "id": "audi-aires|AE-AIR-026",
