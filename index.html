@@ -105,7 +105,7 @@
     });
     document.addEventListener('click',function(e){
       const a=e.target.closest('a');
-      if(a&&a.href.startsWith('https://wa.me/'))event('whatsapp_click',{contact_source:a.id==='send'?'cart':a.closest('header')?'header':a.closest('main')?'shipping_payment':'floating'});
+      if(a&&a.href.startsWith('https://wa.me/'))event('whatsapp_click',{contact_source:a.id==='send'?'cart':a.closest('header')?'header':a.closest('main')?'shipping_payment':a.closest('footer')?'footer':'floating'});
       const b=e.target.closest('#catalog article.product button');
       if(b){const p=b.closest('article');event('add_to_cart',{items:[{item_id:p.querySelector('p.meta')?.textContent.trim(),item_name:p.querySelector('h3')?.textContent,item_brand:p.querySelector('.product-brand')?.textContent,quantity:1}]});}
     },true);
@@ -142,6 +142,17 @@
   .hero { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
 }
 .site-header .header-inner{justify-content:space-between;align-items:center}.site-header .audi-header-banner{display:block;flex:0 1 350px;min-width:0;max-width:350px;margin:0;text-decoration:none}.audi-header-banner img{display:block;width:100%;height:auto;border-radius:8px}.site-header .search{flex:1 1 220px;min-width:0}.site-header #open{flex:none}@media(max-width:760px){.site-header .audi-header-banner{flex:0 1 calc(100% - 110px);max-width:350px}.site-header .search{flex:1 0 100%}.site-header .header-inner{gap:.65rem;align-items:flex-start}}
+
+.social-footer{flex:1 0 100%;min-width:0;margin-top:.5rem;padding:clamp(1rem,3vw,1.6rem);border:1px solid #c7eadf;border-radius:1rem;background:#e4f6ef;color:#124c3b}
+.social-footer h2{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.3;margin:0 0 1rem}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.7rem}
+.social-link{display:flex;flex-direction:column;justify-content:center;gap:.2rem;min-height:72px;border-radius:.7rem;color:white;padding:.8rem 1rem;text-decoration:none;transition:filter .15s ease}
+.social-link strong{font-size:1rem;line-height:1.25}
+.social-link span{font-size:.875rem;line-height:1.35;overflow-wrap:anywhere}
+.social-link:hover{filter:brightness(1.12);text-decoration:underline;text-underline-offset:2px}
+.social-facebook{background:#1754ab}.social-instagram{background:linear-gradient(120deg,#833ab4,#bd245b,#aa4119)}.social-tiktok{background:#16191f}.social-whatsapp{background:#146141}
+@media(max-width:520px){.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.social-link{padding:.75rem .65rem}}
+@media(max-width:340px){.social-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -198,7 +209,19 @@ z-index:9999;
 <div id="catalog"></div>
 </section></div>
 </main>
-<footer class="wrap"><span>Audi Electrónica · Encarnación, Paraguay</span><span>WhatsApp +595 975 300 600</span></footer>
+<footer class="wrap">
+  <span>Audi Electrónica · Encarnación, Paraguay</span>
+  <span>WhatsApp +595 975 300 600</span>
+  <section class="social-footer" aria-labelledby="social-title">
+    <h2 id="social-title">Seguime en redes y contactame</h2>
+    <nav class="social-grid" aria-label="Redes sociales y WhatsApp de Audi Electrónica">
+      <a class="social-link social-facebook" href="https://www.facebook.com/share/1ALqjdJ6h8/" target="_blank" rel="noopener noreferrer"><strong>Facebook</strong><span>Hassan Audi</span></a>
+      <a class="social-link social-instagram" href="https://www.instagram.com/audielectronica.py/" target="_blank" rel="noopener noreferrer"><strong>Instagram</strong><span>@audielectronica.py</span></a>
+      <a class="social-link social-tiktok" href="https://www.tiktok.com/@audielectronica.py" target="_blank" rel="noopener noreferrer"><strong>TikTok</strong><span>@audielectronica.py</span></a>
+      <a class="social-link social-whatsapp" href="https://wa.me/595975300600" target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong><span>+595 975 300 600</span></a>
+    </nav>
+  </section>
+</footer>
 <dialog id="cart" aria-labelledby="cart-title">
   <div class="row"><h2 id="cart-title">Tu pedido</h2><button type="button" id="close">Cerrar</button></div>
   <div id="items"></div>
