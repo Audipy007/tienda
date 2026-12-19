@@ -326,6 +326,22 @@ categoryStyle.textContent = `
 .audi-category-bar strong{flex:1;min-width:110px;color:#143c32;font-size:1.05rem}
 .audi-pagination{justify-content:center;margin:1rem 0 4.5rem}.audi-pagination button:disabled{opacity:.45;cursor:default}
 @media(max-width:560px){.audi-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}#quick .audi-category-tile{min-height:84px;font-size:.85rem}.audi-category-bar{margin-top:0}}
+
+.audi-featured{margin:0 0 1.25rem}
+.audi-featured-title{font-size:clamp(1.35rem,3vw,1.85rem);letter-spacing:-.035em;line-height:1.15;color:#133b31;margin:0 0 .7rem}
+.audi-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+#quick .audi-featured-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start;min-width:0;padding:0;overflow:hidden;white-space:normal;text-align:left;border:1px solid #c9ded4;border-radius:1.1rem;background:#fff;color:#153d32;box-shadow:0 3px 10px #173c3210;transition:border-color .15s,box-shadow .15s}
+#quick .audi-featured-card:hover{border-color:#b99a49;box-shadow:0 4px 15px #173c3226}
+.audi-featured-visual{position:relative;display:grid;place-items:center;min-width:0;background:linear-gradient(135deg,#e5f1e9,#f6f2e5);border-bottom:1px solid #e0e8df;padding:.65rem;min-height:0}
+.audi-featured-frame{display:block;position:relative;width:min(100%,205px);aspect-ratio:1;overflow:hidden;background:#fff;border-radius:.7rem}
+.audi-featured-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.audi-featured-frame img.audi-featured-sprite{position:absolute;width:800%;height:800%;max-width:none;object-fit:fill}
+.audi-featured-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem;padding:.9rem 1rem 1rem;min-width:0;border-top:3px solid #c6a557}
+.audi-featured-copy strong{display:block;font-size:clamp(1.05rem,2.5vw,1.4rem);line-height:1.2;letter-spacing:-.025em}
+.audi-featured-copy small{display:block;font-size:.82rem;font-weight:500;line-height:1.4;color:#506b60;margin-top:.25rem}
+.audi-featured-arrow{display:grid;place-items:center;border-radius:50%;width:30px;height:30px;background:#176758;color:white;font-size:1.15rem;line-height:1}
+@media(max-width:700px){.audi-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}#quick .audi-featured-card.featured-notebook{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr}.featured-notebook .audi-featured-copy{grid-row:1;grid-column:1;border-top:0;border-left:3px solid #c6a557;align-self:stretch}.featured-notebook .audi-featured-visual{grid-row:1;grid-column:2;border-bottom:0;border-left:1px solid #e0e8df}.featured-notebook .audi-featured-frame{width:min(100%,160px)}}
+@media(max-width:400px){.audi-featured-copy{padding:.65rem .55rem .75rem;gap:.3rem}.audi-featured-copy small{font-size:.72rem}.audi-featured-arrow{width:25px;height:25px;font-size:1rem}.audi-featured-visual{padding:.45rem}}
 `;
 document.head.append(categoryStyle);
 navigation.classList.add('audi-category-menu');
@@ -423,8 +439,10 @@ function resetFilters() {
   page = 1;
   updateCategories();
 }
-function selectCategory(category, all = false) {
+function selectCategory(category, all = false, brand = '') {
   resetFilters();
+  get('brand').value = brand;
+  updateCategories();
   get('category').value = category;
   browseAll = all;
   render();
@@ -438,9 +456,59 @@ function categoryButton(category) {
   button.onclick = () => selectCategory(category);
   return button;
 }
+
+function renderFeaturedCategories() {
+  const section = node('section','','audi-featured');
+  section.setAttribute('aria-labelledby','audi-featured-title');
+  const title = node('h2','Encontrá tu próximo equipo','audi-featured-title');
+  title.id = 'audi-featured-title';
+  section.append(title);
+  const grid = node('div','','audi-featured-grid');
+  const featured = [
+    {label:'iPhone',description:'Modelos nuevos y americanos',category:'Celulares',brand:'Apple',photoId:'mayorista|AUD-521AB7CE'},
+    {label:'Samsung Galaxy',description:'Series A, S y más',category:'Celulares',brand:'Samsung',photoId:'mayorista|AUD-0CAD14A9'},
+    {label:'Notebooks',description:'Trabajo, estudio y gaming',category:'Notebooks',brand:'',photoId:'mayorista|AUD-55B5D49B',className:'featured-notebook'}
+  ];
+  for (const item of featured) {
+    if (!indexed.some(p => p.categories.includes(item.category) && (!item.brand || p.brand === item.brand))) continue;
+    const button = node('button','','audi-featured-card'+(item.className?' '+item.className:''));
+    button.dataset.category = item.category;
+    button.setAttribute('aria-label','Ver '+item.label);
+    const visual = node('div','','audi-featured-visual');
+    const product = byId.get(item.photoId);
+    if (product?.photo) {
+      const frame = node('span','','audi-featured-frame');
+      const photo = node('img');
+      photo.src = product.photo;
+      photo.alt = '';
+      photo.decoding = 'async';
+      if (Number.isInteger(product.photoTile)) {
+        photo.className = 'audi-featured-sprite';
+        photo.style.left = (-100 * (product.photoTile % 8)) + '%';
+        photo.style.top = (-100 * Math.floor(product.photoTile / 8)) + '%';
+      }
+      photo.onerror = () => { frame.replaceChildren(node('span', categoryIcons[item.category] || '📦')); };
+      frame.append(photo);
+      visual.append(frame);
+    }
+    const copy = node('span','','audi-featured-copy');
+    const words = node('span');
+    words.append(node('strong',item.label),node('small',item.description));
+    const arrow = node('span','→','audi-featured-arrow');
+    arrow.setAttribute('aria-hidden','true');
+    copy.append(words,arrow);
+    button.append(visual,copy);
+    button.onclick = () => selectCategory(item.category,false,item.brand);
+    grid.append(button);
+  }
+  section.append(grid);
+  return section;
+}
+
 function renderNavigation(home, category, query, brand) {
   navigation.replaceChildren();
   if (home) {
+    navigation.append(renderFeaturedCategories());
     navigation.append(node('h2','Comprá por categoría','audi-category-heading'),
       node('p','Elegí un rubro para ver solo los productos que te interesan.','audi-category-intro'));
     const grid = node('div','','audi-category-grid');
@@ -462,7 +530,7 @@ function renderNavigation(home, category, query, brand) {
     const bar = node('div','','audi-category-bar');
     const back = node('button','← Categorías');
     back.onclick = () => { resetFilters(); render(); navigation.scrollIntoView({block:'start'}); navigation.querySelector('button')?.focus(); };
-    bar.append(back,node('strong',category || (query.length ? 'Resultados de búsqueda' : brand || 'Todos los productos')));
+    bar.append(back,node('strong',(brand && category ? brand + ' · ' + category : category) || (query.length ? 'Resultados de búsqueda' : brand || 'Todos los productos')));
     navigation.append(bar);
   }
 }
