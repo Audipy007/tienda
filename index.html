@@ -153,6 +153,29 @@
 .social-facebook{background:#1754ab}.social-instagram{background:linear-gradient(120deg,#833ab4,#bd245b,#aa4119)}.social-tiktok{background:#16191f}.social-whatsapp{background:#146141}
 @media(max-width:520px){.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.social-link{padding:.75rem .65rem}}
 @media(max-width:340px){.social-grid{grid-template-columns:1fr}}
+
+/* Cotizaciones Audi: bloque independiente del catálogo. */
+.audi-rates{margin:0 0 1.15rem;padding:clamp(.95rem,2vw,1.35rem);border:1px solid #badfd1;border-radius:1rem;background:linear-gradient(120deg,#fff 30%,#e8f6ef);box-shadow:0 5px 18px #124c3b0b;color:#142e28}
+.audi-rates-head{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap;margin-bottom:.85rem}
+.audi-rates-head h2{margin:0;color:#124c3b;font-size:1.25rem;line-height:1.25}
+.audi-rates-head p{margin:.15rem 0 0;color:#47625a;font-size:.85rem}
+.audi-rates-date{font-size:.75rem;font-weight:650;color:#6d521b;background:#fff8e5;border:1px solid #e3cb92;border-radius:99px;padding:.3rem .65rem}
+.audi-rates-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:0}
+.audi-rate{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.65rem;border:1px solid #cce7da;border-radius:.7rem;padding:.7rem .8rem;background:#fff}
+.audi-rate-flag{font-size:1.65rem;line-height:1}
+.audi-rate-name{display:block;font-size:.76rem;color:#48665d;font-weight:650;line-height:1.2}
+.audi-rate-value{display:block;margin:.2rem 0 0;color:#124c3b;font-size:clamp(1.15rem,2vw,1.55rem);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.audi-rates-foot{display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap;margin-top:.8rem}
+.audi-rates-note{font-size:.79rem;line-height:1.45;color:#49625a;margin:0;flex:1 1 280px}
+.audi-rates-contact{font-size:.82rem;font-weight:750;color:#124c3b;text-underline-offset:3px}
+.audi-rates-convert{margin-top:.85rem;border-top:1px solid #cce7da;padding-top:.65rem}
+.audi-rates-convert summary{color:#124c3b;font-size:.88rem;font-weight:750;cursor:pointer}
+.audi-convert-form{display:flex;align-items:end;gap:.6rem;flex-wrap:wrap;margin-top:.65rem}
+.audi-convert-form label{flex:1 1 130px;min-width:0;font-size:.78rem;font-weight:650;color:#36564c}
+.audi-convert-form input,.audi-convert-form select{margin-top:.2rem;padding:.5rem .65rem;border-color:#a5cdbb;color:#142e28}
+.audi-convert-result{flex:1 1 165px;border-radius:.55rem;background:#124c3b;color:#fff;padding:.55rem .7rem;font-size:1.1rem;font-weight:800;min-height:2.65rem;overflow-wrap:anywhere}
+@media(max-width:560px){.audi-rates-grid{gap:.4rem}.audi-rate{display:block;padding:.55rem .35rem;text-align:center}.audi-rate-flag{display:block;margin:0 0 .4rem;font-size:1.35rem}.audi-rate-name{font-size:.7rem}.audi-rate-value{font-size:clamp(.97rem,4vw,1.2rem);white-space:nowrap}.audi-rates-note{font-size:.77rem}}
+@media(max-width:340px){.audi-rates-grid{grid-template-columns:1fr}.audi-rate{display:grid;text-align:left;padding:.5rem .7rem}.audi-rate-flag{margin:0}}
 </style>
 </head>
 <body>
@@ -193,6 +216,31 @@ z-index:9999;
     <p>Tu pedido se carga en WhatsApp. Envialo y Audi te responde con los precios.</p>
   </aside>
 </section>
+
+<section class="audi-rates" aria-labelledby="audi-rates-title">
+  <div class="audi-rates-head">
+    <div><h2 id="audi-rates-title">Cotización de referencia</h2><p>Equivalencia por cada US$ 1</p></div>
+    <span class="audi-rates-date" id="audi-rates-date">Valores de ejemplo · 26/12/2026</span>
+  </div>
+  <div class="audi-rates-grid">
+    <div class="audi-rate"><span class="audi-rate-flag" aria-hidden="true">🇵🇾</span><div><span class="audi-rate-name">Guaraní (PYG)</span><strong class="audi-rate-value" id="audi-rate-pyg">₲ 6.350</strong></div></div>
+    <div class="audi-rate"><span class="audi-rate-flag" aria-hidden="true">🇦🇷</span><div><span class="audi-rate-name">Peso (ARS)</span><strong class="audi-rate-value" id="audi-rate-ars">AR$ 1.790</strong></div></div>
+    <div class="audi-rate"><span class="audi-rate-flag" aria-hidden="true">🇧🇷</span><div><span class="audi-rate-name">Real (BRL)</span><strong class="audi-rate-value" id="audi-rate-brl">R$ 5,85</strong></div></div>
+  </div>
+  <div class="audi-rates-foot">
+    <p class="audi-rates-note">El tipo de cambio puede variar durante el día según el mercado y la forma de pago. Confirmá la cotización vigente antes de comprar.</p>
+    <a class="audi-rates-contact" href="https://wa.me/595975300600?text=Hola%20Audi%2C%20%C2%BFcu%C3%A1l%20es%20la%20cotizaci%C3%B3n%20vigente%3F" target="_blank" rel="noopener noreferrer">Consultar cambio por WhatsApp</a>
+  </div>
+  <details class="audi-rates-convert">
+    <summary>Calculá el equivalente en tu moneda</summary>
+    <div class="audi-convert-form">
+      <label>Importe en dólares (USD)<input id="audi-convert-usd" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" value="100"></label>
+      <label>Moneda<select id="audi-convert-currency"><option value="PYG">Guaraní paraguayo</option><option value="ARS">Peso argentino</option><option value="BRL">Real brasileño</option></select></label>
+      <output class="audi-convert-result" id="audi-convert-result" for="audi-convert-usd audi-convert-currency" aria-live="polite">₲ 635.000</output>
+    </div>
+  </details>
+</section>
+
 <section aria-label="Envíos y medios de pago" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:0 0 18px;padding:12px;border:1px solid #cbd5e1;border-radius:12px;background:#f1f5f9;color:#172233">
 <div style="padding:6px 10px"><strong style="display:block;margin-bottom:5px">🚚 Envíos y encomiendas</strong><div>🇵🇾 Envíos a todo Paraguay</div><div>🇦🇷 Encomiendas a Argentina</div></div>
 <div style="padding:6px 10px"><strong style="display:block;margin-bottom:5px">💳 Medios de pago</strong><div>Mercado Pago · Dólar digital</div><div>Efectivo: dólares, reales y guaraníes</div><div>Transferencias bancarias</div><a href="https://wa.me/595975300600?text=Hola%20Audi%2C%20quiero%20consultar%20sobre%20env%C3%ADos%20y%20medios%20de%20pago" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:5px;color:#166534;font-weight:600">Consultar por WhatsApp</a></div>
@@ -242,5 +290,29 @@ z-index:9999;
 <script defer src="catalogo-audi/productos-perfumeria-5.js?v=1"></script>
 <script defer src="catalogo-audi/productos-perfumeria-6.js?v=1"></script>
 <script defer src="catalogo-audi/catalog.js?v=12"></script>
+
+
+<script>
+(function(){
+  // Editar estos valores y la fecha solo al confirmar la cotización comercial.
+  // Los valores iniciales son de ejemplo, no una fuente de mercado en tiempo real.
+  const reference={date:'26/12/2026',example:true,PYG:6350,ARS:1790,BRL:5.85};
+  const format=(amount,currency)=>{
+    const symbols={PYG:'₲',ARS:'AR$',BRL:'R$'};
+    return symbols[currency]+' '+new Intl.NumberFormat('es-PY',{minimumFractionDigits:currency==='BRL'?2:0,maximumFractionDigits:currency==='PYG'?0:2}).format(amount);
+  };
+  const el=id=>document.getElementById(id);
+  el('audi-rates-date').textContent=(reference.example?'Valores de ejemplo':'Última actualización')+' · '+reference.date;
+  const usd=el('audi-convert-usd'),currency=el('audi-convert-currency'),result=el('audi-convert-result');
+  ['PYG','ARS','BRL'].forEach(code=>{el('audi-rate-'+code.toLowerCase()).textContent=format(reference[code],code)});
+  function calculate(){
+    const amount=usd.valueAsNumber;
+    result.textContent=Number.isFinite(amount)&&amount>=0&&usd.validity.valid?format(amount*reference[currency.value],currency.value):'Ingresá un importe válido';
+  }
+  usd.addEventListener('input',calculate);
+  currency.addEventListener('change',calculate);
+  calculate();
+})();
+</script>
 
 </body></html>
