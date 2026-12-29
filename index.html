@@ -204,8 +204,8 @@ html.audi-welcome-open{overflow:hidden}
 #audi-welcome .aw-orbit-2{width:88%;height:71%;transform:rotate(17deg);border-color:#d8ab4c35}
 #audi-welcome .aw-location{position:absolute;top:max(27px,env(safe-area-inset-top));left:max(22px,env(safe-area-inset-left));color:#b1cebc;font-size:12px;letter-spacing:.16em;font-weight:500}
 #audi-welcome .aw-center{display:grid;justify-items:center;gap:clamp(14px,3vh,24px);width:min(78vw,420px,54vh);z-index:1;transform:translateY(-3vh)}
-#audi-welcome .aw-logo{position:relative;overflow:hidden;width:100%;aspect-ratio:1.76;display:grid;place-items:center;background:#fafcf7;border-radius:14px;box-shadow:0 0 0 1px #c9ad5f,0 0 38px #69f7a046,0 15px 70px #0009;animation:audi-welcome-logo 1.55s cubic-bezier(.16,.85,.3,1) both}
-#audi-welcome .aw-logo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;max-width:none}
+#audi-welcome .aw-logo{position:relative;overflow:hidden;width:100%;aspect-ratio:1.65;display:grid;place-items:center;background:#fafcf7;border-radius:14px;box-shadow:0 0 0 1px #c9ad5f,0 0 38px #69f7a046,0 15px 70px #0009;animation:audi-welcome-logo 1.55s cubic-bezier(.16,.85,.3,1) both}
+#audi-welcome .aw-logo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;max-width:none}
 #audi-welcome .aw-logo:after{content:'';position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 35%,#effff5aa 49%,transparent 63%);transform:translateX(115%);pointer-events:none;animation:audi-welcome-shine 1.4s .75s ease-in-out both}
 #audi-welcome .aw-slogan{margin:0;color:#e3c96f;font-size:clamp(14px,2.8vw,23px);font-weight:500;text-align:center;letter-spacing:.025em;animation:audi-welcome-slogan 1s 1.05s both}
 #audi-welcome .aw-bottom{position:absolute;bottom:max(7vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(75%,370px)}
@@ -216,6 +216,7 @@ html.audi-welcome-open{overflow:hidden}
 #audi-welcome .aw-url{text-align:center;color:#9cb7a7;letter-spacing:.06em;font-size:12px;margin:13px 0 0}
 #audi-welcome .aw-skip{position:absolute;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));background:#12271d;border:1px solid #86a28e;color:#f5f5ed;min-height:44px;padding:10px 15px;border-radius:8px;font:inherit;font-size:13px;z-index:2;cursor:pointer}
 #audi-welcome .aw-skip:hover{background:#204431}
+#audi-welcome .aw-skip:focus-visible{outline-color:#e6c674}
 #audi-welcome .aw-circuit{position:absolute;z-index:-1;width:34%;height:52px;opacity:.7;color:#5fd981;animation:audi-welcome-circuit 1.7s both}
 #audi-welcome .aw-circuit i{display:block;position:absolute;top:0;left:0;width:70%;height:1px;background:currentColor;box-shadow:0 0 8px currentColor}
 #audi-welcome .aw-circuit b{position:absolute;left:70%;top:0;height:1px;width:24%;transform-origin:0 0;transform:rotate(32deg);background:currentColor;box-shadow:0 0 9px currentColor}
