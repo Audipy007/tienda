@@ -192,9 +192,90 @@
 .audi-jbl-promos-cta:hover{background:#0b4c32;text-decoration:underline}
 @media(max-width:760px){.audi-jbl-promos-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.audi-jbl-promos-info{padding:.55rem}.audi-jbl-promos-cta{font-size:.8rem;padding:.6rem .3rem}}
 @media(max-width:340px){.audi-jbl-promos-grid{gap:.4rem}.audi-jbl-promos-info{padding:.4rem}}
+
+/* Intro de marca Audi: independiente del catálogo y de sus diálogos. */
+html.audi-welcome-open{overflow:hidden}
+#audi-welcome:not([open]){display:none!important}
+#audi-welcome[open]{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;padding:0;overflow:hidden;isolation:isolate;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#143d25 0%,#0a1a12 32%,#050a08 68%,#030605 100%);color:#f6f8f2;font-family:system-ui,sans-serif;box-shadow:inset 0 0 90px #0007;animation:audi-welcome-show .15s ease-out both}
+#audi-welcome::backdrop{background:#050a08}
+#audi-welcome.audi-welcome-exit{animation:audi-welcome-hide .28s ease-in both}
+#audi-welcome .aw-ambient{position:absolute;inset:0;z-index:-1;opacity:.32;background:repeating-linear-gradient(90deg,transparent 0 43px,#83cfa711 44px 45px),repeating-linear-gradient(0deg,transparent 0 43px,#83cfa711 44px 45px);mask-image:radial-gradient(ellipse,transparent 10%,#000 85%)}
+#audi-welcome .aw-orbit{position:absolute;z-index:-1;border:1px solid #94b96345;width:80%;height:58%;border-radius:50%;transform:rotate(-19deg);box-shadow:0 0 36px #26c65911}
+#audi-welcome .aw-orbit-2{width:88%;height:71%;transform:rotate(17deg);border-color:#d8ab4c35}
+#audi-welcome .aw-location{position:absolute;top:max(27px,env(safe-area-inset-top));left:max(22px,env(safe-area-inset-left));color:#b1cebc;font-size:12px;letter-spacing:.16em;font-weight:500}
+#audi-welcome .aw-center{display:grid;justify-items:center;gap:clamp(14px,3vh,24px);width:min(78vw,420px,54vh);z-index:1;transform:translateY(-3vh)}
+#audi-welcome .aw-logo{position:relative;overflow:hidden;width:100%;aspect-ratio:1.76;display:grid;place-items:center;background:#fafcf7;border-radius:14px;box-shadow:0 0 0 1px #c9ad5f,0 0 38px #69f7a046,0 15px 70px #0009;animation:audi-welcome-logo 1.55s cubic-bezier(.16,.85,.3,1) both}
+#audi-welcome .aw-logo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;max-width:none}
+#audi-welcome .aw-logo:after{content:'';position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 35%,#effff5aa 49%,transparent 63%);transform:translateX(115%);pointer-events:none;animation:audi-welcome-shine 1.4s .75s ease-in-out both}
+#audi-welcome .aw-slogan{margin:0;color:#e3c96f;font-size:clamp(14px,2.8vw,23px);font-weight:500;text-align:center;letter-spacing:.025em;animation:audi-welcome-slogan 1s 1.05s both}
+#audi-welcome .aw-bottom{position:absolute;bottom:max(7vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(75%,370px)}
+#audi-welcome .aw-readout{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;margin-bottom:10px;color:#cfdfd3;font-size:14px;letter-spacing:.035em}
+#audi-welcome #aw-count{font-size:24px;font-variant-numeric:tabular-nums;color:#e6c674;font-weight:600}
+#audi-welcome .aw-progress{height:3px;overflow:hidden;background:#d4e2d12b;border-radius:99px}
+#audi-welcome .aw-fill{height:100%;width:0%;background:linear-gradient(90deg,#17884d,#80ef95,#e9c15a);box-shadow:0 0 12px #60ff88}
+#audi-welcome .aw-url{text-align:center;color:#9cb7a7;letter-spacing:.06em;font-size:12px;margin:13px 0 0}
+#audi-welcome .aw-skip{position:absolute;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));background:#12271d;border:1px solid #86a28e;color:#f5f5ed;min-height:44px;padding:10px 15px;border-radius:8px;font:inherit;font-size:13px;z-index:2;cursor:pointer}
+#audi-welcome .aw-skip:hover{background:#204431}
+#audi-welcome .aw-circuit{position:absolute;z-index:-1;width:34%;height:52px;opacity:.7;color:#5fd981;animation:audi-welcome-circuit 1.7s both}
+#audi-welcome .aw-circuit i{display:block;position:absolute;top:0;left:0;width:70%;height:1px;background:currentColor;box-shadow:0 0 8px currentColor}
+#audi-welcome .aw-circuit b{position:absolute;left:70%;top:0;height:1px;width:24%;transform-origin:0 0;transform:rotate(32deg);background:currentColor;box-shadow:0 0 9px currentColor}
+#audi-welcome .aw-circuit b:after{content:'';position:absolute;width:7px;height:7px;border-radius:50%;background:currentColor;right:0;top:-3px;box-shadow:0 0 12px currentColor}
+#audi-welcome .aw-c1{left:0;top:25%}#audi-welcome .aw-c2{right:0;bottom:22%;transform:rotate(180deg);animation-delay:.12s}
+#audi-welcome .aw-c3{left:0;bottom:17%;transform:scaleY(-1);color:#c8a550;width:23%;animation-delay:.3s}#audi-welcome .aw-c4{right:0;top:18%;transform:scaleX(-1);color:#c8a550;width:23%;animation-delay:.22s}
+@keyframes audi-welcome-show{from{opacity:0}to{opacity:1}}
+@keyframes audi-welcome-hide{from{opacity:1}to{opacity:0}}
+@keyframes audi-welcome-logo{0%{opacity:0;transform:scale(.76);filter:blur(5px);clip-path:inset(0 100% 0 0 round 14px)}30%{opacity:1}100%{opacity:1;transform:scale(1);filter:none;clip-path:inset(0 0 0 0 round 14px)}}
+@keyframes audi-welcome-shine{0%{transform:translateX(-115%)}100%{transform:translateX(115%)}}
+@keyframes audi-welcome-slogan{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes audi-welcome-circuit{0%{opacity:0;clip-path:inset(0 100% 0 0)}65%{opacity:1}100%{opacity:.7;clip-path:inset(-10px -10px -10px -10px)}}
+@media(max-width:450px){#audi-welcome .aw-location{font-size:10px;letter-spacing:.08em;top:32px;left:12px}#audi-welcome .aw-skip{right:10px;padding:8px 12px}#audi-welcome .aw-bottom{bottom:8vh}}
+@media(max-height:480px){#audi-welcome .aw-center{width:min(56vw,260px,52vh);transform:translateY(-5vh);gap:8px}#audi-welcome .aw-bottom{bottom:12px}#audi-welcome .aw-url{margin-top:5px}#audi-welcome .aw-slogan{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#audi-welcome[open],#audi-welcome *{animation:none!important}}
 </style>
 </head>
 <body>
+
+<dialog id="audi-welcome" aria-label="Bienvenido a Audi Electrónica">
+ <div class="aw-ambient" aria-hidden="true"></div><div class="aw-orbit" aria-hidden="true"></div><div class="aw-orbit aw-orbit-2" aria-hidden="true"></div>
+ <div class="aw-circuit aw-c1" aria-hidden="true"><i></i><b></b></div><div class="aw-circuit aw-c2" aria-hidden="true"><i></i><b></b></div><div class="aw-circuit aw-c3" aria-hidden="true"><i></i><b></b></div><div class="aw-circuit aw-c4" aria-hidden="true"><i></i><b></b></div>
+ <div class="aw-location">ENCARNACIÓN · PARAGUAY</div>
+ <div class="aw-center"><div class="aw-logo"><img src="catalogo-audi/logo-audi.webp" width="640" height="640" alt="Audi Electrónica" fetchpriority="high" decoding="async"></div><p class="aw-slogan">Asesor comercial de confianza</p></div>
+ <div class="aw-bottom"><div class="aw-readout"><span id="aw-status">Conectando con Audi</span><span id="aw-count" aria-hidden="true">0%</span></div><div class="aw-progress" role="progressbar" aria-label="Animación de bienvenida" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="aw-fill"></div></div><p class="aw-url">audielectronica.com</p></div>
+ <button type="button" class="aw-skip" autofocus>Saltar intro</button>
+</dialog>
+<script>
+(function(){
+ const dialog=document.getElementById('audi-welcome');
+ if(!dialog||typeof dialog.showModal!=='function')return;
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const key='audi_welcome_seen_v1';
+ const replay=new URLSearchParams(location.search).get('intro')==='1';
+ try{if(!replay&&sessionStorage.getItem(key)==='yes')return;}catch(e){}
+ const count=dialog.querySelector('#aw-count'),status=dialog.querySelector('#aw-status'),bar=dialog.querySelector('.aw-progress'),fill=dialog.querySelector('.aw-fill'),skip=dialog.querySelector('.aw-skip');
+ let frame=0,timeout=0,closing=false;
+ const cleanup=()=>{cancelAnimationFrame(frame);clearTimeout(timeout);document.documentElement.classList.remove('audi-welcome-open');};
+ function finish(immediate){
+   if(closing)return;closing=true;cancelAnimationFrame(frame);clearTimeout(timeout);
+   if(immediate){dialog.close();cleanup();return;}
+   dialog.classList.add('audi-welcome-exit');
+   timeout=setTimeout(()=>{dialog.close();cleanup();},300);
+ }
+ dialog.addEventListener('close',cleanup);
+ dialog.addEventListener('cancel',e=>{e.preventDefault();finish(true);});
+ skip.addEventListener('click',()=>finish(true));
+ try{dialog.showModal();document.documentElement.classList.add('audi-welcome-open');try{sessionStorage.setItem(key,'yes');}catch(e){}}
+ catch(e){cleanup();return;}
+ const start=performance.now(),duration=3200;
+ function tick(now){
+   if(closing||!dialog.open)return;
+   const value=Math.min(100,Math.round((now-start)/duration*100));count.textContent=value+'%';fill.style.width=value+'%';bar.setAttribute('aria-valuenow',String(value));
+   status.textContent=value<32?'Conectando con Audi':value<76?'Preparando la experiencia':value<100?'Todo listo':'Bienvenido';
+   if(now-start<duration)frame=requestAnimationFrame(tick);else finish(false);
+ }
+ frame=requestAnimationFrame(tick);timeout=setTimeout(()=>finish(true),4000);
+ window.addEventListener('pagehide',()=>finish(true),{once:true});
+})();
+</script>
 <a href="https://wa.me/595975300600?text=Hola%20Audi,%20quiero%20consultar%20por%20un%20producto"
 target="_blank"
 rel="noopener noreferrer"
